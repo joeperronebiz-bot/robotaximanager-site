@@ -2,503 +2,159 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Robotaxi Manager | The Neutral Owner's OS for Autonomous Fleets</title>
-<meta name="description" content="Robotaxi Manager is a concept operating system for people who own autonomous fleets: blackout-proof mesh dispatch, physical uptime diagnostics, cross-OEM neutrality, night freight and V2G, and a forensic black-box ledger.">
-<meta name="theme-color" content="#020408">
-<meta property="og:title" content="Robotaxi Manager | The Neutral Owner's OS">
-<meta property="og:description" content="Autonomy is solved. Running the fleet isn't. Survive the blackout, catch the 0.4 degree drift, work the night shift, prove every mile.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23020408'/%3E%3Cpath d='M14 44 L32 14 L50 44' stroke='%2300F0FF' stroke-width='5' fill='none' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='38' r='5' fill='%238B5CF6'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Robotaxi Manager // 2076 · We do anything a robotaxi owner needs</title>
+<meta name="description" content="Robotaxi Manager: the neutral owner's OS for autonomous fleets. Everything a robotaxi owner needs. No holds barred.">
+<meta name="theme-color" content="#02040b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%2302040b%22/%3E%3Cpath d=%22M6 24 L16 6 L26 24%22 fill=%22none%22 stroke=%22%233ff3ff%22 stroke-width=%222.5%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{--void:#020408;--carbon:#0A0F1A;--line:rgba(120,190,255,.12);--line2:rgba(0,240,255,.3);--white:#E8F1FF;--dim:#8A9BB8;--mute:#55657F;--cyan:#00F0FF;--sky:#38BDF8;--violet:#8B5CF6;--red:#FF2A4B;--amber:#FFB020;--acc:#00F0FF;--mono:'JetBrains Mono',ui-monospace,monospace;--disp:'Syne','Space Grotesk',sans-serif;--sans:'Space Grotesk',system-ui,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:var(--void)}
-body{font-family:var(--sans);color:var(--white);background:var(--void);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.5}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
-::selection{background:var(--cyan);color:var(--void)}
-a{color:inherit;text-decoration:none}
-.progress{position:fixed;top:0;left:0;height:1px;width:0;background:linear-gradient(90deg,var(--acc),var(--violet));box-shadow:0 0 12px var(--acc);z-index:100}
-nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(18px,4vw,48px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(2,4,8,.85),rgba(2,4,8,.25));border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:12px;font-family:var(--disp);font-weight:700;letter-spacing:.02em;font-size:17px}
-.brand svg{width:28px;height:28px}
-.navlinks{display:flex;gap:28px;font-size:12px;color:var(--dim);font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em}
-.navlinks a:hover{color:var(--acc)}
-.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:13px 20px;border:1px solid var(--line2);border-radius:999px;color:var(--white);background:rgba(0,240,255,.06);transition:.25s;cursor:pointer}
-.btn:hover{background:var(--cyan);color:var(--void);box-shadow:0 0 30px rgba(0,240,255,.45)}
-.btn.solid{background:var(--white);color:var(--void);border-color:var(--white)}
-.btn.solid:hover{background:var(--cyan);border-color:var(--cyan)}
-.btn.bo{border-color:rgba(255,42,75,.7);background:rgba(255,42,75,.1);color:#FFD7DD;box-shadow:0 0 0 0 rgba(255,42,75,.5);animation:boPulse 2.4s infinite}
-.btn.bo:hover{background:var(--red);color:#fff;box-shadow:0 0 40px rgba(255,42,75,.6)}
-@keyframes boPulse{0%{box-shadow:0 0 0 0 rgba(255,42,75,.45)}70%{box-shadow:0 0 0 14px rgba(255,42,75,0)}100%{box-shadow:0 0 0 0 rgba(255,42,75,0)}}
-body.blackout .btn.bo{background:var(--cyan);color:var(--void);border-color:var(--cyan);animation:none}
-.ret{position:relative}
-.ret:before{content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:inherit;background:linear-gradient(var(--acc),var(--acc)) 0 0/16px 1px,linear-gradient(var(--acc),var(--acc)) 0 0/1px 16px,linear-gradient(var(--acc),var(--acc)) 100% 0/16px 1px,linear-gradient(var(--acc),var(--acc)) 100% 0/1px 16px,linear-gradient(var(--acc),var(--acc)) 0 100%/16px 1px,linear-gradient(var(--acc),var(--acc)) 0 100%/1px 16px,linear-gradient(var(--acc),var(--acc)) 100% 100%/16px 1px,linear-gradient(var(--acc),var(--acc)) 100% 100%/1px 16px;background-repeat:no-repeat;opacity:.9;z-index:2}
-.hero{position:relative;height:100vh;min-height:720px;overflow:hidden}
-#city{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 30% 55%,transparent 0%,rgba(2,4,8,.55) 60%,rgba(2,4,8,.95) 100%),linear-gradient(180deg,transparent 70%,var(--void))}
-.hero .redvig{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s;background:radial-gradient(ellipse at 60% 40%,transparent 30%,rgba(255,42,75,.22) 100%)}
-body.blackout .hero .redvig{opacity:1}
-.hero .laser{position:absolute;left:0;right:0;height:1px;top:0;background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:.35;animation:laser 6s linear infinite;pointer-events:none}
-@keyframes laser{0%{top:8%}100%{top:96%}}
-.hero-copy{position:absolute;z-index:3;left:clamp(20px,6vw,96px);bottom:clamp(70px,12vh,130px);max-width:1080px;right:20px}
-.tag{font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:10px;margin-bottom:22px;transition:color .6s}
-.tag i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);animation:pulse 1.6s infinite}
-@keyframes pulse{50%{opacity:.25}}
-h1{font-family:var(--disp);font-weight:800;font-size:clamp(40px,6.3vw,100px);line-height:.92;letter-spacing:-.035em}
-h1 .grad{background:linear-gradient(100deg,var(--white) 10%,var(--cyan) 55%,var(--violet) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;transition:.8s}
-body.blackout h1 .grad{background-image:linear-gradient(100deg,#fff 10%,var(--amber) 50%,var(--red) 95%)}
-.lede{margin-top:24px;font-size:clamp(16px,1.45vw,20px);color:var(--dim);max-width:640px;font-weight:300}
-.cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
-.hud{position:absolute;z-index:3;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.08em}
-.hud b{color:var(--white);font-weight:500}
-.hud .k{color:var(--mute)}
-.hud .c{color:var(--acc)}
-.hudpanel{top:92px;right:clamp(18px,4vw,48px);width:290px;padding:16px 18px;border:1px solid var(--line);background:rgba(10,15,26,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);line-height:2.05}
-.hudpanel .row{display:flex;justify-content:space-between;gap:12px}
-.status{display:inline-block;padding:3px 9px;border:1px solid var(--line2);color:var(--cyan);letter-spacing:.16em;font-size:10px;margin-bottom:6px}
-body.blackout .status{color:#fff;background:var(--red);border-color:var(--red);animation:pulse 1s infinite}
-.hud.br{bottom:26px;right:clamp(18px,4vw,48px);text-align:right}
-.alert{position:absolute;z-index:4;top:78px;left:50%;transform:translate(-50%,-20px);opacity:0;transition:.6s;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:#FFD7DD;background:rgba(255,42,75,.14);border:1px solid rgba(255,42,75,.55);padding:9px 16px;white-space:nowrap;pointer-events:none}
-body.blackout .alert{opacity:1;transform:translate(-50%,0)}
-section{position:relative;padding:clamp(90px,12vw,160px) clamp(20px,6vw,96px)}
-.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin-bottom:22px}
-h2{font-family:var(--disp);font-weight:700;font-size:clamp(34px,5vw,70px);line-height:1;letter-spacing:-.03em;max-width:1050px}
-h2 em{font-style:normal;color:var(--dim)}
-.sub{color:var(--dim);font-size:clamp(16px,1.3vw,19px);max-width:660px;margin-top:22px;font-weight:300}
-.reveal{opacity:0;transform:translateY(36px);transition:opacity 1s cubic-bezier(.2,.7,.1,1),transform 1s cubic-bezier(.2,.7,.1,1)}
-.reveal.in{opacity:1;transform:none}
-.blind{border-top:1px solid var(--line)}
-.blinds{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:64px}
-.bl{background:var(--void);padding:30px 26px 34px;transition:background .4s}
-.bl:hover{background:#06101c}
-.bl .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--red)}
-.bl h3{font-family:var(--disp);font-size:22px;margin:40px 0 10px;letter-spacing:-.01em}
-.bl p{color:var(--dim);font-size:14.5px}
-.bl .fix{margin-top:18px;font-family:var(--mono);font-size:11px;color:var(--cyan);letter-spacing:.06em}
-.panel{border:1px solid var(--line2);border-radius:24px;background:rgba(10,15,26,.7);box-shadow:0 40px 120px -40px rgba(0,240,255,.22);overflow:hidden}
-.diag{margin-top:60px;display:grid;grid-template-columns:1fr 380px}
-#diagc{width:100%;height:560px;display:block}
-.pipe{border-left:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:6px}
-.pst{display:grid;grid-template-columns:34px 1fr;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line);opacity:.38;transition:.4s}
-.pst .n{font-family:var(--mono);font-size:11px;color:var(--mute);padding-top:3px}
-.pst b{font-family:var(--disp);font-size:17px;font-weight:700}
-.pst span{grid-column:2;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.04em}
-.pst.done{opacity:.75}.pst.done .n{color:var(--cyan)}
-.pst.on{opacity:1}.pst.on .n{color:var(--cyan)}.pst.on b{color:var(--cyan)}
-.pst.on.warn .n,.pst.on.warn b{color:var(--red)}
-.readout{margin-top:auto;font-family:var(--mono);font-size:11px;line-height:2;color:var(--dim)}
-.readout b{color:var(--white);font-weight:500}
-.note{font-family:var(--mono);font-size:10px;color:var(--mute);letter-spacing:.05em;margin-top:14px;line-height:1.7}
-.note b{color:var(--violet);font-weight:500}
-.neutral{border-top:1px solid var(--line)}
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}
-.card{padding:30px 26px;border-radius:22px;background:linear-gradient(160deg,rgba(20,32,56,.55),rgba(8,12,22,.6));border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:transform .5s cubic-bezier(.2,.7,.1,1),border-color .4s}
-.card:hover{transform:translateY(-6px);border-color:var(--line2)}
-.card .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--mute)}
-.card h3{font-family:var(--disp);font-size:24px;margin:34px 0 10px}
-.card p{color:var(--dim);font-size:14.5px}
-.day{margin-top:40px;padding:26px 26px 22px}
-.daybar{display:flex;height:46px;border-radius:10px;overflow:hidden;margin-top:16px;position:relative}
-.daybar div{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--void);font-weight:600;white-space:nowrap;overflow:hidden}
-.daybar .now{position:absolute;top:-6px;bottom:-6px;width:2px;background:#fff;box-shadow:0 0 12px #fff;left:0;transition:left 1s linear}
-.hours{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--mute);margin-top:8px}
-.legend{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;color:var(--dim);margin-top:14px}
-.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:7px;vertical-align:-1px}
-.sim{background:radial-gradient(ellipse at 70% 0%,rgba(56,189,248,.08),transparent 60%),var(--void);border-top:1px solid var(--line)}
-.console{margin-top:60px;display:grid;grid-template-columns:340px 1fr}
-.ctrl{padding:28px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:24px}
-.lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:11px;display:flex;justify-content:space-between;gap:10px}
-.lbl b{color:var(--cyan);font-weight:500;text-align:right}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.mode{font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:12px 10px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--dim);cursor:pointer;text-align:left;transition:.2s}
-.mode:hover{color:var(--white);border-color:var(--line2)}
-.mode.on{color:var(--void);background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 24px rgba(0,240,255,.35)}
-.mode.on.redm{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 24px rgba(255,42,75,.45)}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:linear-gradient(90deg,var(--cyan) var(--p,20%),rgba(255,255,255,.12) var(--p,20%));outline:none;border-radius:2px}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--void);border:2px solid var(--cyan);box-shadow:0 0 16px var(--cyan);cursor:grab}
-input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--void);border:2px solid var(--cyan);box-shadow:0 0 16px var(--cyan);cursor:grab}
-.disclaim{font-family:var(--mono);font-size:10px;color:var(--mute);line-height:1.7;letter-spacing:.04em;border-top:1px solid var(--line);padding-top:16px;margin-top:auto}
-.disclaim b{color:var(--violet);font-weight:500}
-.screen{position:relative;display:grid;grid-template-rows:1fr auto}
-#simc{width:100%;height:100%;min-height:360px;display:block}
-.badge{position:absolute;top:18px;left:20px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--violet);border:1px solid rgba(139,92,246,.45);padding:6px 10px;border-radius:999px;background:rgba(139,92,246,.1)}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
-.metric{padding:20px 20px 22px;border-right:1px solid var(--line)}
-.metric:last-child{border-right:0}
-.metric .v{font-family:var(--mono);font-size:clamp(22px,2.1vw,30px);font-weight:500;letter-spacing:-.02em}
-.metric .v small{font-size:.5em;color:var(--dim);margin-left:4px}
-.metric .n{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:6px}
-.metric .bar{height:2px;background:rgba(255,255,255,.07);margin-top:12px;overflow:hidden}
-.metric .bar i{display:block;height:100%;background:var(--cyan);transition:width .6s cubic-bezier(.2,.7,.1,1)}
-.ledger{border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(40px,6vw,90px);align-items:start}
-.lpts{margin-top:34px;display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
-.lpts div{background:var(--void);padding:18px 20px;font-size:15px;color:var(--dim)}
-.lpts b{display:block;color:var(--white);font-family:var(--disp);font-size:17px;margin-bottom:4px}
-.feed{padding:22px 22px 18px;font-family:var(--mono);font-size:11.5px}
-.feedhead{display:flex;justify-content:space-between;color:var(--mute);letter-spacing:.16em;font-size:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.feedhead b{color:var(--cyan);font-weight:500}
-#blocks{height:430px;overflow:hidden;position:relative}
-.blk{display:grid;grid-template-columns:70px 1fr auto;gap:4px 14px;padding:13px 0;border-bottom:1px solid var(--line);animation:blkIn .7s cubic-bezier(.2,.7,.1,1)}
-@keyframes blkIn{from{opacity:0;transform:translateY(-14px);background:rgba(0,240,255,.08)}to{opacity:1;transform:none;background:transparent}}
-.blk .no{color:var(--mute)}
-.blk .ev{color:var(--white)}
-.blk .ev.r{color:#FF8A9C}
-.blk .ok{color:var(--cyan);font-size:10px;letter-spacing:.12em}
-.blk .h{grid-column:2/4;color:var(--mute);font-size:10.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.blk .h i{font-style:normal;color:var(--sky)}
-.access{text-align:center;overflow:hidden;border-top:1px solid var(--line)}
-.access .orb{position:absolute;left:50%;top:50%;width:900px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(0,240,255,.12),rgba(139,92,246,.07) 40%,transparent 65%);pointer-events:none}
-.access h2{margin:0 auto}
-.access .sub{margin:22px auto 0}
-form{margin:44px auto 0;max-width:620px;display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
-form input,form select{font-family:var(--mono);font-size:13px;color:var(--white);background:rgba(10,15,26,.8);border:1px solid var(--line);border-radius:14px;padding:16px 18px;outline:none;transition:.2s;width:100%}
-form select{appearance:none;-webkit-appearance:none;color:var(--dim)}
-form input:focus,form select:focus{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(0,240,255,.08)}
-form .full{grid-column:1/-1}
-form .btn{justify-content:center;padding:17px}
-.formnote{font-family:var(--mono);font-size:10.5px;color:var(--mute);margin-top:16px;letter-spacing:.06em}
-footer{padding:40px clamp(20px,6vw,96px);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.08em}
-body.blackout{--acc:#FF2A4B}
-@media (max-width:1100px){.blinds{grid-template-columns:1fr 1fr}.diag,.console{grid-template-columns:1fr}.pipe{border-left:0;border-top:1px solid var(--line)}.ctrl{border-right:0;border-bottom:1px solid var(--line)}.trio{grid-template-columns:1fr}.ledger{grid-template-columns:1fr}.hudpanel{display:none}}
-@media (max-width:720px){.navlinks{display:none}.brand{font-size:14px;gap:9px}.brand svg{width:24px;height:24px}nav .btn{padding:10px 14px;font-size:10.5px}.hud.br{left:20px;right:auto;text-align:left;bottom:18px;font-size:9.5px}.hero-copy{bottom:64px}.cta .btn{padding:12px 16px;font-size:11px}.blinds{grid-template-columns:1fr}.bl h3{margin-top:22px}#diagc{height:400px}.metrics{grid-template-columns:1fr 1fr}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid var(--line)}form{grid-template-columns:1fr}.alert{font-size:9px;letter-spacing:.06em;white-space:normal;width:88%;text-align:center}.daybar div{font-size:0}#blocks{height:380px}.blk{grid-template-columns:54px 1fr}.blk .ok{display:none}.blk .h{grid-column:1/3}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&family=Space+Grotesk:wght@300;400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.min.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
 </head>
 <body>
-<div class="progress" id="prog"></div>
-<nav>
-  <a class="brand" href="#top"><svg viewBox="0 0 64 64"><path d="M12 46 L32 12 L52 46" stroke="#00F0FF" stroke-width="4.5" fill="none" stroke-linejoin="round"/><path d="M20 46 L32 26 L44 46" stroke="#E8F1FF" stroke-opacity=".35" stroke-width="2" fill="none"/><circle cx="32" cy="40" r="4.5" fill="#8B5CF6"/></svg>ROBOTAXI&nbsp;MANAGER</a>
-  <div class="navlinks"><a href="#blind">Blind spots</a><a href="#diag">Diagnostics</a><a href="#neutral">Neutral OS</a><a href="#sim">Simulator</a><a href="#ledger">Ledger</a></div>
-  <a class="btn" href="#access">Get access</a>
-</nav>
+<canvas id="gl" aria-label="3D drone fly-through of the Robotaxi Manager 2076 megacity"></canvas>
+<div id="fallback" hidden><p>3D flight core unavailable on this device. Everything below still applies: we do anything a robotaxi owner needs.</p></div>
 
-<header class="hero" id="top">
-  <canvas id="city" aria-label="Animated autonomous city with fleet routing"></canvas>
-  <div class="vig"></div><div class="redvig"></div><div class="laser"></div>
-  <div class="alert" id="alert">&#9888; GRID + 5G OFFLINE &middot; OEM SINGLE-NETWORK UNITS FROZEN &middot; MESH PODS RELAYING PEER TO PEER</div>
-  <div class="hud hudpanel ret">
-    <div class="status" id="hStatus">NORMAL GRID</div>
-    <div class="row"><span class="k">SYS</span><b>RTX-OS // 2076.2</b></div>
-    <div class="row"><span class="k">GRID CLOCK</span><b id="hClock">00:00:00</b></div>
-    <div class="row"><span class="k">OEM SINGLE-NET ONLINE</span><b id="hOem">0</b></div>
-    <div class="row"><span class="k">MESH PODS ONLINE</span><b class="c" id="hRm">0</b></div>
-    <div class="row"><span class="k">P2P RELAY LINKS</span><b id="hLinks">0</b></div>
-    <div class="row"><span class="k">V2G MICRO-DEPOTS</span><b id="hDep">STANDBY</b></div>
+<div id="boot" aria-hidden="true">
+  <div class="boot-core">
+    <div class="boot-label">FLIGHT CORE // SYNC</div>
+    <div class="boot-num"><span id="bootNum">0.0</span>%</div>
+    <div class="boot-bar"><i id="bootBar"></i></div>
   </div>
-  <div class="hero-copy">
-    <div class="tag"><i></i>The Neutral Owner's OS &middot; Year 2076</div>
-    <h1>Autonomy is solved.<br><span class="grad">Running the fleet isn't.</span></h1>
-    <p class="lede">The operating system for people who own autonomous fleets. It survives the blackout, catches the 0.4&deg; drift, works the night shift, and proves every mile.</p>
-    <div class="cta"><button class="btn bo" id="boBtn" type="button">&#9889; Simulate grid blackout</button><a class="btn solid" href="#sim">Run the simulator &rarr;</a></div>
+</div>
+
+<!-- ============ HUD ============ -->
+<header class="hud hud-tl">
+  <div class="wordmark">ROBOTAXI MANAGER <b>// 2076</b></div>
+  <div class="readouts mono">
+    <span id="hudZone">ZONE 01 · ORBIT</span>
+    <span>ALT <b id="hudAlt">412</b>M</span>
+    <span>SPD <b id="hudSpd">240</b> KTS</span>
+    <span class="phase"><b id="hudPhase">4D</b> PHASE</span>
   </div>
-  <div class="hud br"><span class="k">VISUALIZATION</span> &middot; LIVE RENDER &middot; <span class="c">NOT REAL FLEET DATA</span></div>
 </header>
 
-<section class="blind" id="blind">
-  <div class="reveal"><div class="eyebrow">01 / Beyond the OEM</div>
-  <h2>Everyone is solving the drive. <em>Nobody is solving the ownership.</em></h2>
-  <p class="sub">The second-order problems show up after the car can drive itself. They decide whether a fleet makes money.</p></div>
-  <div class="blinds">
-    <div class="bl reveal"><div class="k">BLIND SPOT 01</div><h3>Grid + 5G blackout</h3><p>When power and towers drop, single-network fleets freeze in the street. The AI is fine. The coordination layer is gone.</p><div class="fix">&rarr; Sovereign dual mesh</div></div>
-    <div class="bl reveal"><div class="k">BLIND SPOT 02</div><h3>Physical bleed</h3><p>Curb clips, spilled drinks, scuffed lidar domes, a radar bracket 0.4&deg; off. Software updates can't fix a bent part.</p><div class="fix">&rarr; Zero-human turnaround</div></div>
-    <div class="bl reveal"><div class="k">BLIND SPOT 03</div><h3>Captive networks</h3><p>Every manufacturer wants your vehicle on its network only. An owner with three brands needs one operating system.</p><div class="fix">&rarr; Cross-OEM neutrality</div></div>
-    <div class="bl reveal"><div class="k">BLIND SPOT 04</div><h3>Dead hours</h3><p>A robotaxi parked at 3 AM is a battery on wheels earning nothing. Night is a second business.</p><div class="fix">&rarr; Freight + V2G by night</div></div>
-  </div>
-</section>
+<nav class="hud hud-tr mono" aria-label="Cockpit controls">
+  <button id="btnAuto" class="tog on" aria-pressed="true"><i></i>AUTOPILOT <b>ON</b></button>
+  <button id="btnWave" class="tog wave"><i></i>⚡ BLACKOUT WAVE</button>
+  <button id="btnAudio" class="tog" aria-pressed="false"><i></i>AUDIO <b>OFF</b></button>
+</nav>
 
-<section id="diag">
-  <div class="reveal"><div class="eyebrow">02 / Physical Uptime Diagnostics</div>
-  <h2>Software drives the car. <em>Physics takes it off the road.</em></h2>
-  <p class="sub">Every return to depot gets a full scan. Drift, damage and contamination are caught, routed to the right bay, fixed, and certified without a human touching the schedule.</p></div>
-  <div class="panel diag ret reveal">
-    <canvas id="diagc" aria-label="Wireframe vehicle sensor scan"></canvas>
-    <div class="pipe">
-      <div class="pst" data-s="0"><div class="n">01</div><b>Arrival scan</b><span>360&deg; lidar, radar and body sweep</span></div>
-      <div class="pst warn" data-s="1"><div class="n">02</div><b>Drift detected</b><span>Front-left radar yaw +0.41&deg; &middot; 3 physical flags</span></div>
-      <div class="pst" data-s="2"><div class="n">03</div><b>Bay auto-routed</b><span>ADAS calibration bay &middot; cabin detail &middot; dome swap</span></div>
-      <div class="pst" data-s="3"><div class="n">04</div><b>Recalibrated</b><span>Yaw error back inside tolerance</span></div>
-      <div class="pst" data-s="4"><div class="n">05</div><b>Evidence sealed</b><span>Before and after record hashed to the ledger</span></div>
-      <div class="readout">RADAR YAW ERROR <b id="dDrift">0.00&deg;</b><br>PHYSICAL FLAGS <b id="dFlags">0</b><br>RECORD <b id="dHash">pending</b></div>
-      <p class="note"><b>CONCEPT VISUALIZATION.</b> Drift angle is exaggerated on screen so it can be seen. Values are illustrative.</p>
+<nav class="rail mono" aria-label="Flight zones">
+  <button data-t="0.0" data-z="0"><span>01</span><em>ORBIT</em></button>
+  <button data-t="0.30" data-z="1"><span>02</span><em>BLACKOUT</em></button>
+  <button data-t="0.545" data-z="2"><span>03</span><em>X-RAY</em></button>
+  <button data-t="0.78" data-z="3"><span>04</span><em>V2G CORE</em></button>
+  <button data-t="1.0" data-z="4"><span>05</span><em>HORIZON</em></button>
+  <div class="rail-line"><i id="railFill"></i></div>
+</nav>
+
+<svg id="ladder" viewBox="-200 -200 400 400" aria-hidden="true">
+  <g id="ladderG">
+    <line x1="-190" y1="0" x2="-46" y2="0" class="hz"/><line x1="46" y1="0" x2="190" y2="0" class="hz"/>
+    <g id="ladderP">
+      <line x1="-60" y1="-60" x2="-24" y2="-60"/><line x1="24" y1="-60" x2="60" y2="-60"/>
+      <text x="-82" y="-56">10</text><text x="66" y="-56">10</text>
+      <line x1="-46" y1="-120" x2="-24" y2="-120"/><line x1="24" y1="-120" x2="46" y2="-120"/>
+      <line x1="-60" y1="60" x2="-24" y2="60" class="dash"/><line x1="24" y1="60" x2="60" y2="60" class="dash"/>
+      <text x="-82" y="64">10</text><text x="66" y="64">10</text>
+      <line x1="-46" y1="120" x2="-24" y2="120" class="dash"/><line x1="24" y1="120" x2="46" y2="120" class="dash"/>
+    </g>
+  </g>
+  <circle r="3.5" class="dot"/>
+  <path d="M-16 0 L-6 0 M6 0 L16 0 M0 -16 L0 -6 M0 6 L0 16" class="cross"/>
+</svg>
+
+<!-- ============ FLOATING FLIGHT TYPOGRAPHY ============ -->
+<main id="story">
+  <section class="zt z0" data-a="0" data-b="0.028">
+    <p class="kick mono">ROBOTAXI MANAGER // 2076</p>
+    <p class="door mono">GLIDE THROUGH THE DOOR <i></i> ENTER FLIGHT</p>
+  </section>
+
+  <section class="zt z1" data-a="0.034" data-b="0.205">
+    <p class="kick mono">ZONE 01 // ORBITAL DROP INTO THE 2076 MEGACITY</p>
+    <h1>EVERYTHING A ROBOTAXI OWNER NEEDS. <span class="hot">NO HOLDS BARRED.</span></h1>
+    <p class="sub">The neutral owner's OS for autonomous fleets. Hands-off command over the entire fleet lifecycle: dispatch, uptime, repair, energy, evidence, revenue.</p>
+    <p class="hint mono"><i></i>Scroll, drag, or engage Autopilot to fly through the 2076 infrastructure.</p>
+  </section>
+
+  <section class="zt z2" data-a="0.235" data-b="0.43">
+    <p class="kick mono">ZONE 02 // 4D GRID BLACKOUT SHOCKWAVE</p>
+    <h2>THE GRID DIES. <span class="cy">YOUR FLEET DOESN'T.</span></h2>
+    <p class="sub">Dual-mesh resilience and live dispatch. Zero dead vehicles when the grid or 5G drops.</p>
+    <div class="tele mono">
+      <span class="red"><i></i>OEM SINGLE-NET: <b id="oemCount">102</b>/102 ACTIVE</span>
+      <span class="cyn"><i></i>DUAL-MESH FLEET: <b id="meshPct">100</b>% ROUTED</span>
+      <span class="tag">LIVE SIMULATION · PRESS SPACE TO TRIGGER</span>
+    </div>
+  </section>
+
+  <section class="zt z3" data-a="0.465" data-b="0.665">
+    <p class="kick mono">ZONE 03 // 5D X-RAY CHASSIS FLY-THROUGH</p>
+    <h2>FULL PHYSICAL UPTIME. <span class="cy">EVERY LAYER.</span></h2>
+  </section>
+
+  <p id="svc" class="svc mono">Collision + structural repair <i>/</i> Lidar + radar recalibration <i>/</i> Glass <i>/</i> Rapid cabin detailing + turnaround <i>/</i> Tire + battery swap <i>/</i> Forensic black-box evidence + claim defense</p>
+
+  <section class="zt z4" data-a="0.70" data-b="0.875">
+    <p class="kick mono">ZONE 04 // 4D V2G MEGAWATT REACTOR</p>
+    <h2>24/7 FLEET <span class="gd">MONETIZATION.</span></h2>
+    <p class="sub">Autonomous rides by day. V2G grid arbitrage by night. Zero-downtime depot logistics around the clock.</p>
+  </section>
+
+  <section class="zt z5" data-a="0.9" data-b="1.01">
+    <p class="kick mono">ZONE 05 // COMMAND HORIZON</p>
+    <h2>WE DO ANYTHING A ROBOTAXI OWNER NEEDS.</h2>
+    <p class="sub big">Own the fleet. Own the uptime. <span class="cy">Never touch the chaos.</span></p>
+    <button id="btnAccess" class="access mono">Request Founding Access <i>→</i></button>
+  </section>
+</main>
+
+<!-- X-ray callouts (3D tracked) -->
+<div id="callouts" aria-hidden="true">
+  <svg id="calloutSvg"></svg>
+  <div class="co L" data-p="radar"><b>FRONT-LEFT RADAR</b><span>0.41° DRIFT DETECTED → 0.02° RECALIBRATED</span></div>
+  <div class="co L" data-p="body"><b>COLLISION + STRUCTURAL</b><span>BODY SHELL SCANNED // REPAIR QUEUED</span></div>
+  <div class="co L" data-p="wheel"><b>TIRE + BATTERY SWAP</b><span>HOT-SWAP LANE // NO DOWNTIME WINDOW</span></div>
+  <div class="co R" data-p="lidar"><b>ROOF LIDAR DOME</b><span>MICRO-SCUFF AUTO-ROUTED TO BAY 04</span></div>
+  <div class="co R" data-p="glass"><b>GLASS CANOPY + CABIN</b><span>ADAS GLASS // RAPID DETAIL TURNAROUND</span></div>
+  <div class="co R" data-p="blackbox"><b>FORENSIC BLACK-BOX</b><span>CRYPTOGRAPHICALLY SEALED // CLAIM DEFENSE</span></div>
+</div>
+
+<!-- 4D Time & Fleet Dial -->
+<div id="dial" class="mono">
+  <div class="dial-head"><span>4D TIME + FLEET DIAL</span><span class="ill">ILLUSTRATIVE FLEET MODEL</span></div>
+  <label class="slide"><span>TIME OF DAY <b id="todOut">22:00</b></span><input id="tod" type="range" min="0" max="24" step="0.25" value="22"></label>
+  <label class="slide"><span>FLEET SCALE <b id="fleetOut">120</b> VEHICLES</span><input id="fleet" type="range" min="1" max="600" step="1" value="120"></label>
+  <div class="dial-out">
+    <span>MODE <b id="modeOut">V2G DISCHARGE</b></span>
+    <span>DAYTIME RIDE REVENUE <b id="rideOut">$0</b>/DAY</span>
+    <span>NIGHTTIME V2G ARBITRAGE <b id="v2gOut">$0</b>/NIGHT</span>
+  </div>
+  <div class="dial-note">Illustrative Model. Assumes $32 per ride-hour x 14 service hours, and 60 kWh x $0.14 V2G spread per vehicle per night. Not results or projections.</div>
+</div>
+
+<div id="progress"><i id="progFill"></i></div>
+
+<!-- Founding access modal -->
+<div id="modal" hidden>
+  <div class="glass" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="x mono" id="mClose" aria-label="Close">CLOSE ✕</button>
+    <p class="kick mono">FOUNDING ACCESS // ROBOTAXI MANAGER</p>
+    <h3 id="mTitle">Own the fleet. We handle everything else.</h3>
+    <p class="sub">Founding owners get first access and a direct line to build the OS around their fleet. Send a note with your fleet size, city, and what you need handled.</p>
+    <div class="mrow">
+      <a class="access mono" id="mMail" href="mailto:joeperronebiz@gmail.com?subject=Robotaxi%20Manager%20Founding%20Access">Email joeperronebiz@gmail.com <i>→</i></a>
+      <button class="ghost mono" id="mCopy">COPY EMAIL</button>
     </div>
   </div>
-</section>
+</div>
 
-<section class="neutral" id="neutral">
-  <div class="reveal"><div class="eyebrow">03 / The Neutral Owner's OS</div>
-  <h2>One OS. Every brand. <em>Both shifts.</em></h2></div>
-  <div class="trio">
-    <div class="card reveal"><div class="k">LAYER 01</div><h3>Cross-OEM neutrality</h3><p>Mixed fleets from different manufacturers, routed across whichever networks pay best. The owner keeps the data and the leverage.</p></div>
-    <div class="card reveal"><div class="k">LAYER 02</div><h3>Passengers by day</h3><p>Pre-positioned for demand by block and minute, charged when trips are cheapest to skip.</p></div>
-    <div class="card reveal"><div class="k">LAYER 03</div><h3>Freight + power by night</h3><p>After the rush, units carry parcels, or park at a depot and sell stored energy back to the grid during peak tariffs when that pays more than an empty mile.</p></div>
-  </div>
-  <div class="panel day ret reveal">
-    <div class="lbl">Example 24-hour shift plan <b id="dayNow">--:--</b></div>
-    <div class="daybar" id="daybar">
-      <div style="flex:5;background:#8B5CF6">FREIGHT</div>
-      <div style="flex:2;background:#38BDF8">CHARGE</div>
-      <div style="flex:3;background:#00F0FF">RUSH</div>
-      <div style="flex:6;background:#7FE9F2">PASSENGER</div>
-      <div style="flex:3;background:#00F0FF">RUSH</div>
-      <div style="flex:2;background:#FFB020">V2G PEAK</div>
-      <div style="flex:3;background:#8B5CF6">FREIGHT</div>
-      <i class="now" id="dayCursor"></i>
-    </div>
-    <div class="hours"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
-    <div class="legend"><span><i style="background:#00F0FF"></i>Passenger</span><span><i style="background:#8B5CF6"></i>Autonomous freight</span><span><i style="background:#FFB020"></i>V2G discharge</span><span><i style="background:#38BDF8"></i>Off-peak charge</span></div>
-  </div>
-</section>
-
-<section class="sim" id="sim">
-  <div class="reveal"><div class="eyebrow">04 / Fleet Command Simulator</div>
-  <h2>Take the controls. <em>Then cut the power.</em></h2>
-  <p class="sub">Switch modes, scale the fleet, run the day and night cycle, and drop the grid. The readouts come from a simple illustrative model that shows how the decisions interact. It does not promise results.</p></div>
-  <div class="panel console ret reveal">
-    <div class="ctrl">
-      <div><div class="lbl">Operating mode <b id="modeName">Peak Rush</b></div>
-        <div class="modes">
-          <button class="mode on" data-m="rush">Peak Rush</button>
-          <button class="mode" data-m="dual">Day/Night + V2G</button>
-          <button class="mode" data-m="charge">Auto Charging</button>
-          <button class="mode" data-m="scale">Fleet Scaling</button>
-        </div></div>
-      <div><div class="lbl">Fleet size <b id="fleetVal">120 units</b></div><input type="range" id="fleet" min="1" max="600" value="120" aria-label="Fleet size"></div>
-      <div><div class="lbl">Network <b id="meshVal">Dual mesh</b></div>
-        <div class="modes"><button class="mode on" data-r="1">Dual mesh</button><button class="mode" data-r="0">Single network</button></div></div>
-      <div><div class="lbl">Blackout survival <b id="gridVal">Grid normal</b></div>
-        <div class="modes"><button class="mode on" data-g="0">Grid normal</button><button class="mode" data-g="1">Blackout</button></div></div>
-      <p class="disclaim"><b>ILLUSTRATIVE FLEET PROJECTION MODEL.</b> Figures come from a simplified demonstration formula driven by the controls above. They are not measured data, forecasts, or a promise of performance.</p>
-    </div>
-    <div class="screen">
-      <canvas id="simc"></canvas>
-      <div class="badge">ILLUSTRATIVE MODEL</div>
-      <div class="metrics">
-        <div class="metric"><div class="v" id="mUp">0<small>%</small></div><div class="n">Fleet uptime</div><div class="bar"><i id="bUp"></i></div></div>
-        <div class="metric"><div class="v" id="mTrips">0</div><div class="n">Rider trips / hr</div><div class="bar"><i id="bTrips"></i></div></div>
-        <div class="metric"><div class="v" id="mFr">0</div><div class="n">Freight runs / hr</div><div class="bar"><i id="bFr" style="background:#8B5CF6"></i></div></div>
-        <div class="metric"><div class="v" id="mV2g">0<small>kW</small></div><div class="n">Grid export</div><div class="bar"><i id="bV2g" style="background:#FFB020"></i></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="ledger" id="ledger">
-  <div class="reveal"><div class="eyebrow">05 / Forensic Black-Box Ledger</div>
-  <h2>Every mile, <em>sealed.</em></h2>
-  <p class="sub">When an insurer pushes back, a claimant exaggerates, or a city audits the fleet, the owner with the record wins. Every trip, calibration and incident becomes a frame-locked, tamper-evident entry.</p>
-  <div class="lpts">
-    <div><b>Frame-locked incidents</b>Sensor frames around any impact are captured and hashed the moment they happen.</div>
-    <div><b>Calibration certificates</b>Before and after readings for every repair, tied to the vehicle and the bay.</div>
-    <div><b>One-click audit export</b>A clean chain of records for insurers, regulators and buyers.</div>
-  </div></div>
-  <div class="panel feed ret reveal">
-    <div class="feedhead"><span>BLACK-BOX CHAIN</span><b id="chainH">BLOCK 0</b></div>
-    <div id="blocks"></div>
-    <p class="note"><b>DEMONSTRATION FEED.</b> Simulated events. Hashes are generated in your browser.</p>
-  </div>
-</section>
-
-<section class="access" id="access">
-  <div class="orb"></div>
-  <div class="reveal" style="position:relative"><div class="eyebrow">06 / Fleet Operator Access</div>
-  <h2>The fleet era is coming. <em>Get on the manifest.</em></h2>
-  <p class="sub">Robotaxi Manager is in early concept. Join the operator list for first access as the platform takes shape.</p></div>
-  <form id="f" class="reveal">
-    <input required name="name" placeholder="Name" autocomplete="name">
-    <input required type="email" name="email" placeholder="Email" autocomplete="email">
-    <select name="fleet" class="full" aria-label="Fleet size"><option value="">Planned fleet size</option><option>1 to 5 units</option><option>6 to 50 units</option><option>51 to 500 units</option><option>500+ units</option></select>
-    <button class="btn solid full" type="submit">Request operator access &rarr;</button>
-  </form>
-  <p class="formnote reveal" id="fnote">Submitting opens your email app with the request pre-filled.</p>
-</section>
-
-<footer><span>&copy; 2026 ROBOTAXI MANAGER</span><span>DESIGNED FOR 2076 &middot; CONCEPT PLATFORM</span><span>ROBOTAXIMANAGER.COM</span></footer>
-<script>
-(()=>{
-const $=s=>document.querySelector(s);
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const prog=$('#prog');
-addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=((i%4)*70)+'ms';io.observe(el)});
-const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
-const mix=(a,b,t,al)=>{const A=hex(a),B=hex(b);return 'rgba('+Math.round(A[0]+(B[0]-A[0])*t)+','+Math.round(A[1]+(B[1]-A[1])*t)+','+Math.round(A[2]+(B[2]-A[2])*t)+','+(al==null?1:al)+')'};
-const pad=n=>String(n).padStart(2,'0');
-function fnv(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(16).padStart(8,'0')}
-function hash64(s){let o='',x=s;for(let i=0;i<8;i++){x=fnv(x+i);o+=x}return o}
-
-/* ================= HERO CITY ================= */
-const cv=$('#city'),cx=cv.getContext('2d');
-let W,H,cell,cols,rows,blocks=[],cars=[],depots=[],towers=[],arcs=[],mx=0,my=0,tmx=0,tmy=0,bo=0,boT=0,links=0;
-function heroSize(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
- cell=W<720?46:64;cols=Math.ceil(W*1.6/cell);rows=Math.ceil(H*1.6/cell);
- blocks=[];for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)if(Math.random()<.55)blocks.push([i,j,Math.random()]);
- towers=blocks.filter(b=>b[2]>.86).slice(0,14);
- depots=[];for(let k=0;k<(W<720?6:10);k++)depots.push([Math.round(cols*(.25+Math.random()*.5)),Math.round(rows*(.25+Math.random()*.5))]);
- const n=W<720?80:170;cars=[];for(let i=0;i<n;i++)cars.push(newCar(i))}
-function newCar(i){const hz=Math.random()<.5;return{hz,l:Math.floor(Math.random()*(hz?rows:cols)),p:Math.random()*(hz?cols:rows),v:(.012+Math.random()*.03)*(Math.random()<.5?-1:1),rm:i%5<2,sp:1,trail:[],ph:Math.random()*7}}
-function iso(x,y,z){const gx=(x-cols/2)*cell,gy=(y-rows/2)*cell,ca=Math.cos(-.55),sa=Math.sin(-.55);return[W*.62+(gx*ca-gy*sa)+mx*24,H*.5+(gx*sa+gy*ca)*.52-(z||0)+my*16]}
-addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth-.5;tmy=e.clientY/innerHeight-.5},{passive:true});
-let last=performance.now(),hudT=0;
-function hero(now){const dt=Math.min(50,now-last);last=now;mx+=(tmx-mx)*.05;my+=(tmy-my)*.05;bo+=(boT-bo)*.035;
- cx.fillStyle=mix('#020408','#0c0206',bo);cx.fillRect(0,0,W,H);
- cx.lineWidth=1;
- for(let i=0;i<=cols;i++){const a=iso(i,0),b=iso(i,rows);cx.strokeStyle=mix('#38BDF8','#FF2A4B',bo,i%4?.05:.14);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()}
- for(let j=0;j<=rows;j++){const a=iso(0,j),b=iso(cols,j);cx.strokeStyle=mix('#38BDF8','#FF2A4B',bo,j%4?.05:.14);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()}
- for(const[i,j,r]of blocks){const h=8+r*r*70;const p=[iso(i+.18,j+.18),iso(i+.82,j+.18),iso(i+.82,j+.82),iso(i+.18,j+.82)];
-  if(p[0][0]<-100||p[0][0]>W+100||p[0][1]<-150||p[0][1]>H+100)continue;
-  cx.fillStyle=mix('#0E1626','#12060A',bo,.88);cx.strokeStyle=mix('#78BEFF','#FF2A4B',bo,.07+r*.16);
-  cx.beginPath();p.forEach((q,k)=>k?cx.lineTo(q[0],q[1]-h):cx.moveTo(q[0],q[1]-h));cx.closePath();cx.fill();cx.stroke();
-  cx.beginPath();cx.moveTo(p[2][0],p[2][1]);cx.lineTo(p[2][0],p[2][1]-h);cx.moveTo(p[3][0],p[3][1]);cx.lineTo(p[3][0],p[3][1]-h);cx.moveTo(p[1][0],p[1][1]);cx.lineTo(p[1][0],p[1][1]-h);cx.stroke()}
- /* 5G towers */
- for(const[i,j,r]of towers){const h=8+r*r*70;const p=iso(i+.5,j+.5,h+16);const base=iso(i+.5,j+.5,h);
-  cx.strokeStyle=mix('#00F0FF','#FF2A4B',bo,.7);cx.beginPath();cx.moveTo(base[0],base[1]);cx.lineTo(p[0],p[1]);cx.stroke();
-  if(bo<.5){const rr=(now/40+i*30)%40;cx.strokeStyle='rgba(0,240,255,'+(.45*(1-rr/40))+')';cx.beginPath();cx.ellipse(p[0],p[1],rr,rr*.5,0,0,7);cx.stroke()}
-  else{cx.strokeStyle='rgba(255,42,75,.95)';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(p[0]-4,p[1]-4);cx.lineTo(p[0]+4,p[1]+4);cx.moveTo(p[0]+4,p[1]-4);cx.lineTo(p[0]-4,p[1]+4);cx.stroke();cx.lineWidth=1}}
- /* V2G micro depots */
- const dpos=depots.map(d=>iso(d[0],d[1]));
- dpos.forEach((q,k)=>{const pr=.5+.5*Math.sin(now/300+k);const rad=7+bo*(5+pr*5);cx.strokeStyle=mix('#38BDF8','#FFB020',bo,.35+bo*.6);cx.beginPath();for(let a=0;a<6;a++){const an=a/6*Math.PI*2;cx[a?'lineTo':'moveTo'](q[0]+Math.cos(an)*rad,q[1]+Math.sin(an)*rad*.55)}cx.closePath();cx.stroke();
-  if(bo>.5){cx.fillStyle='rgba(255,176,32,'+(.15+pr*.25)*bo+')';cx.fill();cx.fillStyle='rgba(255,176,32,'+bo+')';cx.font='9px JetBrains Mono';cx.fillText('V2G',q[0]-9,q[1]-rad-4)}});
- /* cars */
- cx.globalCompositeOperation='lighter';
- let oemOn=0,oemN=0,rmOn=0,rmPts=[];
- for(const c of cars){const tgt=(!c.rm&&boT)?0:1;c.sp+=(tgt-c.sp)*.05;const boost=c.rm?1+bo*.25:1;c.p+=c.v*dt*.06*c.sp*boost;
-  const max=c.hz?cols:rows;if(c.p<0||c.p>max){c.p=c.v>0?0:max;c.l=Math.floor(Math.random()*(c.hz?rows:cols));c.trail=[]}
-  const s=c.hz?iso(c.p,c.l):iso(c.l,c.p);if(c.sp>.05){c.trail.push(s);if(c.trail.length>14)c.trail.shift()}else if(c.trail.length)c.trail.shift();
-  if(c.rm){if(c.sp>.5)rmOn++}else{oemN++;if(c.sp>.5)oemOn++}
-  if(s[0]<-20||s[0]>W+20||s[1]<-20||s[1]>H+20)continue;
-  if(c.rm)rmPts.push(s);
-  let col=c.rm?'#00F0FF':'#38BDF8';
-  if(!c.rm&&bo>.05)col=mix('#38BDF8','#5A1020',bo);
-  if(c.rm&&bo>.05)col=mix('#00F0FF','#9FFBFF',bo);
-  if(c.trail.length>1){cx.strokeStyle=col;cx.globalAlpha=.5;cx.lineWidth=c.rm?1.8:1.4;cx.beginPath();c.trail.forEach((q,k)=>k?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));cx.stroke()}
-  cx.globalAlpha=1;const R=c.rm?(9+bo*4):8;const g=cx.createRadialGradient(s[0],s[1],0,s[0],s[1],R);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.beginPath();cx.arc(s[0],s[1],R,0,7);cx.fill();
-  cx.fillStyle=c.rm?'#FFFFFF':'#E8F1FF';cx.fillRect(s[0]-1,s[1]-1,2,2);
-  if(!c.rm&&bo>.4){const blink=Math.sin(now/180+c.ph)>0;cx.globalCompositeOperation='source-over';cx.strokeStyle='rgba(255,42,75,'+(blink?.95:.3)+')';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(s[0],s[1]-8);cx.lineTo(s[0]+7,s[1]+5);cx.lineTo(s[0]-7,s[1]+5);cx.closePath();cx.stroke();cx.lineWidth=1;cx.globalCompositeOperation='lighter'}}
- /* blackout: P2P relay arcs + reroute to depots */
- links=0;
- if(bo>.08){cx.lineWidth=1;
-  for(let a=0;a<rmPts.length;a++){const A=rmPts[a];let best=[];for(let b=0;b<rmPts.length;b++){if(a===b)continue;const B=rmPts[b];const d=(A[0]-B[0])**2+(A[1]-B[1])**2;if(d<190*190)best.push([d,B])}
-   best.sort((x,y)=>x[0]-y[0]);for(const[d,B]of best.slice(0,2)){links++;cx.strokeStyle='rgba(0,240,255,'+(.5*bo)+')';cx.beginPath();cx.moveTo(A[0],A[1]);cx.lineTo(B[0],B[1]);cx.stroke();
-    const u=((now/900)+a*.37)%1;cx.fillStyle='rgba(255,255,255,'+bo+')';cx.fillRect(A[0]+(B[0]-A[0])*u-1,A[1]+(B[1]-A[1])*u-1,2,2)}
-   if(a%3===0&&dpos.length){let bd=1e9,BD=null;for(const q of dpos){const d=(A[0]-q[0])**2+(A[1]-q[1])**2;if(d<bd){bd=d;BD=q}}if(bd<260*260){cx.setLineDash([2,4]);cx.strokeStyle='rgba(255,176,32,'+(.55*bo)+')';cx.beginPath();cx.moveTo(A[0],A[1]);cx.lineTo(BD[0],BD[1]);cx.stroke();cx.setLineDash([])}}}
- }
- /* normal: dispatch arcs */
- if(bo<.5&&Math.random()<.09&&rmPts.length>1){const A=rmPts[Math.random()*rmPts.length|0],B=rmPts[Math.random()*rmPts.length|0];if(A!==B)arcs.push({A:A.slice(),B:B.slice(),t:0})}
- arcs=arcs.filter(r=>r.t<1);
- for(const r of arcs){r.t+=dt/1400;const A=r.A,B=r.B;const mxp=(A[0]+B[0])/2,myp=Math.min(A[1],B[1])-80-Math.hypot(A[0]-B[0],A[1]-B[1])*.25;const k=Math.sin(r.t*Math.PI)*(1-bo);
-  cx.strokeStyle='rgba(139,92,246,'+(.6*k)+')';cx.setLineDash([3,5]);cx.beginPath();cx.moveTo(A[0],A[1]);cx.quadraticCurveTo(mxp,myp,B[0],B[1]);cx.stroke();cx.setLineDash([]);
-  const u=r.t,px=(1-u)*(1-u)*A[0]+2*(1-u)*u*mxp+u*u*B[0],py=(1-u)*(1-u)*A[1]+2*(1-u)*u*myp+u*u*B[1];cx.fillStyle='rgba(232,241,255,'+k+')';cx.beginPath();cx.arc(px,py,2.2,0,7);cx.fill()}
- cx.globalCompositeOperation='source-over';cx.globalAlpha=1;
- const sw=(now/5000%1)*W*1.4-W*.2;const sg=cx.createLinearGradient(sw-140,0,sw,0);sg.addColorStop(0,'rgba(0,0,0,0)');sg.addColorStop(1,mix('#00F0FF','#FF2A4B',bo,.06));cx.fillStyle=sg;cx.fillRect(sw-140,0,140,H);
- if(now-hudT>400){hudT=now;$('#hOem').textContent=oemOn+' / '+oemN;$('#hRm').textContent=rmOn+' / '+(cars.length-oemN);$('#hLinks').textContent=links;$('#hDep').textContent=boT?'DISCHARGING':'STANDBY';
-  $('#hOem').style.color=boT?'#FF2A4B':'';$('#hDep').style.color=boT?'#FFB020':''}
- if(!reduce)requestAnimationFrame(hero)}
-setInterval(()=>{const d=new Date();$('#hClock').textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())},1000);
-heroSize();addEventListener('resize',heroSize);requestAnimationFrame(hero);
-const boBtn=$('#boBtn');
-boBtn.onclick=()=>{boT=boT?0:1;document.body.classList.toggle('blackout',!!boT);$('#hStatus').textContent=boT?'GRID + 5G BLACKOUT':'NORMAL GRID';boBtn.innerHTML=boT?'&#9889; Restore grid power':'&#9889; Simulate grid blackout'};
-
-/* ================= DIAGNOSTIC ================= */
-const dc=$('#diagc'),dx=dc.getContext('2d');let DW,DH;const cloud=[];for(let i=0;i<420;i++){const a=Math.random()*Math.PI*2,r=.55+Math.random()*.45;cloud.push([a,r,Math.random()])}
-function dSize(){const d=Math.min(devicePixelRatio||1,2);DW=dc.clientWidth;DH=dc.clientHeight;dc.width=DW*d;dc.height=DH*d;dx.setTransform(d,0,0,d,0,0)}
-const psts=[...document.querySelectorAll('.pst')];let lastPh=-1,dHashV='';
-function cone(x,y,dir,spread,len,col,al){dx.fillStyle=col.replace('A',String(al*.18));dx.strokeStyle=col.replace('A',String(al));dx.beginPath();dx.moveTo(x,y);dx.arc(x,y,len,dir-spread,dir+spread);dx.closePath();dx.fill();dx.stroke()}
-function flag(x,y,tx,ty,label,al){dx.strokeStyle='rgba(255,42,75,'+al+')';dx.fillStyle='rgba(255,42,75,'+al+')';dx.beginPath();dx.arc(x,y,5,0,7);dx.stroke();dx.beginPath();dx.moveTo(x,y);dx.lineTo(tx,ty);dx.lineTo(tx+(tx>x?40:-40),ty);dx.stroke();dx.font='600 10.5px JetBrains Mono';dx.fillStyle='#FFD7DD';dx.textAlign=tx>x?'left':'right';dx.fillText(label,tx+(tx>x?4:-4),ty-5);dx.textAlign='left'}
-function diag(now){const t=(now/1000)%15,ph=Math.floor(t/3);
- dx.clearRect(0,0,DW,DH);
- dx.strokeStyle='rgba(56,189,248,.06)';for(let x=0;x<DW;x+=28){dx.beginPath();dx.moveTo(x,0);dx.lineTo(x,DH);dx.stroke()}for(let y=0;y<DH;y+=28){dx.beginPath();dx.moveTo(0,y);dx.lineTo(DW,y);dx.stroke()}
- const s=Math.min(DW/560,DH/560)*1.05,X=DW/2,Y=DH/2+10*s;
- const sweep=now/700;
- /* point cloud */
- for(const[a,r,k]of cloud){const R=r*250*s;const px=X+Math.cos(a)*R,py=Y+Math.sin(a)*R*.92;let da=((sweep-a)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);const hit=Math.max(0,1-da/1.2);dx.fillStyle='rgba(0,240,255,'+(.12+hit*.8)+')';dx.fillRect(px,py,1.6,1.6)}
- /* lidar sweep wedge */
- const g=dx.createRadialGradient(X,Y-30*s,0,X,Y-30*s,250*s);g.addColorStop(0,'rgba(0,240,255,.22)');g.addColorStop(1,'rgba(0,240,255,0)');dx.fillStyle=g;dx.beginPath();dx.moveTo(X,Y-30*s);dx.arc(X,Y-30*s,250*s,sweep-.5,sweep);dx.closePath();dx.fill();
- /* radar cones */
- const drifting=ph===1||ph===2;const fixed=ph>=3;
- cone(X,Y-110*s,-Math.PI/2,.32,150*s,'rgba(0,240,255,A)',.5);
- cone(X-38*s,Y-100*s,-Math.PI/2-.75,.28,110*s,drifting?'rgba(255,42,75,A)':'rgba(0,240,255,A)',.55);
- if(drifting){dx.setLineDash([3,4]);cone(X-38*s,Y-100*s,-Math.PI/2-.75+.11,.28,110*s,'rgba(255,176,32,A)',.7);dx.setLineDash([])}
- cone(X+38*s,Y-100*s,-Math.PI/2+.75,.28,110*s,'rgba(0,240,255,A)',.4);
- cone(X,Y+110*s,Math.PI/2,.3,110*s,'rgba(139,92,246,A)',.4);
- /* car body wireframe */
- dx.lineWidth=1.4;dx.strokeStyle='rgba(232,241,255,.85)';
- const rr=(x,y,w,h,r)=>{dx.beginPath();dx.moveTo(x+r,y);dx.arcTo(x+w,y,x+w,y+h,r);dx.arcTo(x+w,y+h,x,y+h,r);dx.arcTo(x,y+h,x,y,r);dx.arcTo(x,y,x+w,y,r);dx.closePath()};
- rr(X-48*s,Y-112*s,96*s,224*s,34*s);dx.fillStyle='rgba(10,15,26,.85)';dx.fill();dx.stroke();
- dx.lineWidth=1;dx.strokeStyle='rgba(0,240,255,.55)';rr(X-36*s,Y-58*s,72*s,118*s,18*s);dx.stroke();
- dx.beginPath();dx.moveTo(X-36*s,Y-30*s);dx.lineTo(X+36*s,Y-30*s);dx.moveTo(X-36*s,Y+32*s);dx.lineTo(X+36*s,Y+32*s);dx.moveTo(X,Y-112*s);dx.lineTo(X,Y-58*s);dx.stroke();
- dx.strokeStyle='rgba(232,241,255,.6)';[[-58,-80],[46,-80],[-58,52],[46,52]].forEach(([a,b])=>{dx.strokeRect(X+a*s,Y+b*s,12*s,30*s)});
- /* lidar dome */
- dx.strokeStyle='rgba(0,240,255,.9)';dx.beginPath();dx.arc(X,Y-30*s,11*s,0,7);dx.stroke();dx.beginPath();dx.moveTo(X,Y-30*s);dx.lineTo(X+Math.cos(sweep)*20*s,Y-30*s+Math.sin(sweep)*20*s);dx.stroke();
- /* flags */
- if(ph>=1&&ph<=2){const al=.82+.18*Math.sin(now/150);flag(X+52*s,Y-66*s,X+130*s,Y-140*s,'CURB CLIP . FR RIM',al);flag(X-10*s,Y+12*s,X-140*s,Y+90*s,'CABIN SPILL . SEAT 2',al);flag(X+8*s,Y-38*s,X+140*s,Y-20*s,'DOME SCUFF . 3% OCCL',al);
-  dx.fillStyle='rgba(255,176,32,.95)';dx.font='11px JetBrains Mono';dx.fillText('YAW +0.41\u00B0 (SHOWN x15)',X-200*s,Y-200*s)}
- if(ph===2){dx.fillStyle='rgba(0,240,255,.9)';dx.font='11px JetBrains Mono';dx.fillText('\u2192 BAY 03 ADAS CAL . BAY 05 DETAIL',X-120*s,Y+230*s)}
- if(fixed){dx.fillStyle='rgba(0,240,255,.95)';dx.font='11px JetBrains Mono';dx.fillText(ph===3?'YAW 0.02\u00B0 . WITHIN TOLERANCE':'RETURN TO SERVICE . RECORD SEALED',X-120*s,Y+230*s)}
- if(ph!==lastPh){lastPh=ph;psts.forEach((p,i)=>{p.classList.toggle('on',i===ph);p.classList.toggle('done',i<ph)});
-  $('#dDrift').innerHTML=(ph===0?'scanning':ph<3?'+0.41&deg;':'0.02&deg;');$('#dDrift').style.color=ph===1||ph===2?'#FF2A4B':'';
-  $('#dFlags').textContent=ph===0?'scanning':ph<3?'3 open':'0 open';
-  if(ph===4){dHashV=hash64('unit-0417|'+Date.now());}$('#dHash').textContent=ph===4?('0x'+dHashV.slice(0,16)+'...'):'pending'}
- if(!reduce)requestAnimationFrame(diag)}
-dSize();addEventListener('resize',dSize);requestAnimationFrame(diag);
-
-/* ================= DAY BAR ================= */
-function dayTick(){const d=new Date();const m=d.getHours()*60+d.getMinutes();$('#dayCursor').style.left=(m/1440*100)+'%';$('#dayNow').textContent='NOW '+pad(d.getHours())+':'+pad(d.getMinutes())}
-dayTick();setInterval(dayTick,30000);
-
-/* ================= SIMULATOR ================= */
-const sc=$('#simc'),sx=sc.getContext('2d');let SW=600,SH=360;
-const MODES={rush:{name:'Peak Rush',demand:1,charge:.08,speed:1.4},dual:{name:'Day/Night + V2G',demand:.75,charge:.08,speed:1},charge:{name:'Autonomous Charging',demand:.55,charge:.42,speed:.8},scale:{name:'Fleet Scaling',demand:.85,charge:.15,speed:1.15}};
-let mode='rush',fleet=120,mesh=1,grid=0,dots=[],shown={u:0,t:0,f:0,v:0},night=0,cyc=0;
-function simSize(){const r=sc.getBoundingClientRect();SW=r.width||600;SH=r.height||360;const d=Math.min(devicePixelRatio||1,2);sc.width=SW*d;sc.height=SH*d;sx.setTransform(d,0,0,d,0,0);dots.forEach(p=>{p.x=Math.random()*SW;p.y=Math.random()*SH})}
-function syncDots(){while(dots.length<fleet)dots.push({x:Math.random()*SW,y:Math.random()*SH,a:Math.random()*7,s:.5+Math.random()});dots.length=fleet}
-function shares(){const M=MODES[mode];let fr=0,v2=0,ch=M.charge;if(mode==='dual'&&night){fr=.34;v2=.28;ch=.06}return{fr,v2,ch,pa:Math.max(0,1-fr-v2-ch)}}
-function model(){const M=MODES[mode],S=shares();const avail=grid?(mesh?.93:.16):.985;
- const dem=M.demand*(night&&mode==='dual'?.35:1)*(80+fleet*.62);const pax=fleet*S.pa;const util=Math.max(.05,Math.min(.97,dem/Math.max(1,pax)));
- return{u:avail*100,t:pax*util*2.1*M.speed*avail,f:fleet*S.fr*1.3*avail,v:fleet*S.v2*11*(grid&&!mesh?.2:1)}}
-function render(){const m=model();for(const k of['u','t','f','v'])shown[k]+=(m[k]-shown[k])*.12;
- $('#mUp').innerHTML=shown.u.toFixed(1)+'<small>%</small>';$('#mUp').style.color=shown.u<50?'#FF2A4B':'';
- $('#mTrips').textContent=Math.round(shown.t).toLocaleString();$('#mFr').textContent=Math.round(shown.f).toLocaleString();$('#mV2g').innerHTML=Math.round(shown.v).toLocaleString()+'<small>kW</small>';
- $('#bUp').style.width=shown.u+'%';$('#bTrips').style.width=Math.min(100,shown.t/12)+'%';$('#bFr').style.width=Math.min(100,shown.f/2.6)+'%';$('#bV2g').style.width=Math.min(100,shown.v/20)+'%'}
-function sim(now){cyc=mode==='dual'?(now/16000)%1:.25;const wasN=night;night=mode==='dual'&&cyc>.5?1:0;
- sx.fillStyle=night?'rgba(4,4,14,.4)':'rgba(10,15,26,.35)';sx.fillRect(0,0,SW,SH);
- sx.strokeStyle=grid?'rgba(255,42,75,.07)':'rgba(56,189,248,.06)';sx.lineWidth=1;for(let x=0;x<SW;x+=32){sx.beginPath();sx.moveTo(x,0);sx.lineTo(x,SH);sx.stroke()}for(let y=0;y<SH;y+=32){sx.beginPath();sx.moveTo(0,y);sx.lineTo(SW,y);sx.stroke()}
- const D=[[SW*.14,SH*.78],[SW*.86,SH*.26],[SW*.5,SH*.55]];
- D.forEach(([x,y],k)=>{const v2g=night||grid;sx.strokeStyle=v2g?'rgba(255,176,32,.8)':'rgba(56,189,248,.6)';sx.strokeRect(x-18,y-11,36,22);sx.fillStyle=sx.strokeStyle;sx.font='9px JetBrains Mono';sx.fillText(v2g?'V2G DEPOT':'DEPOT',x-18,y-16);
-  if(v2g){const r=(now/30+k*20)%40;sx.strokeStyle='rgba(255,176,32,'+(.5*(1-r/40))+')';sx.beginPath();sx.arc(x,y,r+12,0,7);sx.stroke()}});
- if(mode==='dual'){const ax=SW-70,ay=48;sx.strokeStyle='rgba(232,241,255,.2)';sx.beginPath();sx.arc(ax,ay,22,0,7);sx.stroke();const an=cyc*Math.PI*2-Math.PI/2;sx.fillStyle=night?'#8B5CF6':'#FFE08A';sx.beginPath();sx.arc(ax+Math.cos(an)*22,ay+Math.sin(an)*22,5,0,7);sx.fill();sx.font='9px JetBrains Mono';sx.fillStyle='rgba(232,241,255,.75)';sx.textAlign='right';sx.fillText(night?'NIGHT . FREIGHT + V2G':'DAY . PASSENGER',ax-32,ay+3);sx.textAlign='left'}
- const S=shares(),n=dots.length,chN=Math.round(n*S.ch),frN=Math.round(n*S.fr),v2N=Math.round(n*S.v2);
- dots.forEach((d,i)=>{let role=i<chN?'ch':i<chN+frN?'fr':i<chN+frN+v2N?'v2':'pa';const frozen=grid&&!mesh&&(i%100)<84;
-  if(frozen){sx.fillStyle=Math.sin(now/200+i)>0?'#FF2A4B':'#5A1020';sx.fillRect(d.x-1.5,d.y-1.5,3,3);return}
-  if(role==='ch'||role==='v2'){const dp=D[i%3];d.x+=(dp[0]+Math.cos(i)*15-d.x)*.03;d.y+=(dp[1]+Math.sin(i*1.7)*8-d.y)*.03}
-  else{const sp=(role==='fr'?1.6:1)*d.s*MODES[mode].speed*1.1;if(role==='fr'){d.a+=(Math.round(d.a/(Math.PI/2))*(Math.PI/2)-d.a)*.1}else d.a+=(Math.random()-.5)*.25;d.x+=Math.cos(d.a)*sp;d.y+=Math.sin(d.a)*sp;if(d.x<0||d.x>SW)d.a=Math.PI-d.a;if(d.y<0||d.y>SH)d.a=-d.a;d.x=Math.max(0,Math.min(SW,d.x));d.y=Math.max(0,Math.min(SH,d.y))}
-  sx.fillStyle=role==='ch'?'#38BDF8':role==='fr'?'#8B5CF6':role==='v2'?'#FFB020':'#00F0FF';sx.fillRect(d.x-1.5,d.y-1.5,3,3)});
- if(n>1){const k=grid&&mesh?3:1;for(let q=0;q<k;q++)if(Math.random()<.6){const a=dots[Math.random()*n|0],b=dots[Math.random()*n|0];sx.strokeStyle=grid?'rgba(0,240,255,.4)':'rgba(139,92,246,.35)';sx.beginPath();sx.moveTo(a.x,a.y);sx.lineTo(b.x,b.y);sx.stroke()}}
- if(grid){sx.fillStyle='rgba(255,42,75,.9)';sx.font='10px JetBrains Mono';sx.fillText(mesh?'GRID + 5G DOWN . MESH RELAY ACTIVE':'GRID + 5G DOWN . SINGLE NETWORK LOST',20,SH-16)}
- render();if(!reduce)requestAnimationFrame(sim)}
-const fleetEl=$('#fleet');
-function onFleet(){fleet=+fleetEl.value;$('#fleetVal').textContent=fleet+(fleet>=500?'+ units':fleet===1?' unit':' units');fleetEl.style.setProperty('--p',(fleet/6)+'%');syncDots()}
-function group(attr,fn){document.querySelectorAll('['+attr+']').forEach(b=>b.onclick=()=>{document.querySelectorAll('['+attr+']').forEach(x=>x.classList.remove('on','redm'));b.classList.add('on');fn(b)})}
-group('data-m',b=>{mode=b.dataset.m;$('#modeName').textContent=MODES[mode].name;if(mode==='scale'&&fleet<300){fleetEl.value=360;onFleet()}});
-group('data-r',b=>{mesh=+b.dataset.r;$('#meshVal').textContent=mesh?'Dual mesh':'Single network'});
-group('data-g',b=>{grid=+b.dataset.g;if(grid)b.classList.add('redm');$('#gridVal').textContent=grid?'Grid + 5G down':'Grid normal';$('#gridVal').style.color=grid?'#FF2A4B':''});
-fleetEl.oninput=onFleet;simSize();onFleet();addEventListener('resize',simSize);requestAnimationFrame(sim);
-
-/* ================= LEDGER ================= */
-const EV=[['TRIP SEALED','unit 0417 . 6.2 mi . 14 frames',0],['CALIBRATION CERT','FL radar 0.41\u00B0 to 0.02\u00B0',0],['INCIDENT FRAME LOCK','curb contact . 240 frames',1],['CABIN SCAN','clean . photo set 12',0],['TRIP SEALED','unit 0233 . 3.8 mi . 9 frames',0],['V2G SETTLEMENT','depot 05 . 48 kWh exported',0],['AUDIT EXPORT','city permit packet . 1,204 records',0],['MESH FAILOVER','unit 0118 . relay via 0121',1],['TRIP SEALED','unit 0542 . 11.4 mi . 22 frames',0],['DOME SWAP CERT','lidar dome . bay 05',0]];
-let bn=88210,prev=hash64('genesis'),ei=0;const blocksEl=$('#blocks');
-function addBlock(){const e=EV[ei++%EV.length];const d=new Date();const ts=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());const h=hash64(prev+e[0]+e[1]+ts+bn);
- const el=document.createElement('div');el.className='blk';el.innerHTML='<span class="no">#'+bn+'</span><span class="ev'+(e[2]?' r':'')+'">'+e[0]+' . '+e[1]+'</span><span class="ok">&#10003; SEALED '+ts+'</span><span class="h">hash <i>0x'+h.slice(0,24)+'</i> prev 0x'+prev.slice(0,12)+'</span>';
- blocksEl.prepend(el);while(blocksEl.children.length>9)blocksEl.lastChild.remove();$('#chainH').textContent='BLOCK '+bn;prev=h;bn++}
-for(let i=0;i<6;i++)addBlock();setInterval(addBlock,1800);
-
-/* ================= FORM ================= */
-$('#f').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const b='Name: '+f.get('name')+'\nEmail: '+f.get('email')+'\nPlanned fleet size: '+(f.get('fleet')||'Not specified');
- location.href='mailto:joeperronebiz@gmail.com?subject='+encodeURIComponent('Robotaxi Manager operator access')+'&body='+encodeURIComponent(b);$('#fnote').textContent='Your email app should open with the request ready to send.'};
-})();
-</script>
+<script type="module" src="./app.js"></script>
 </body>
 </html>
