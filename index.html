@@ -407,7 +407,7 @@ const dc=$('#diagc'),dx=dc.getContext('2d');let DW,DH;const cloud=[];for(let i=0
 function dSize(){const d=Math.min(devicePixelRatio||1,2);DW=dc.clientWidth;DH=dc.clientHeight;dc.width=DW*d;dc.height=DH*d;dx.setTransform(d,0,0,d,0,0)}
 const psts=[...document.querySelectorAll('.pst')];let lastPh=-1,dHashV='';
 function cone(x,y,dir,spread,len,col,al){dx.fillStyle=col.replace('A',String(al*.18));dx.strokeStyle=col.replace('A',String(al));dx.beginPath();dx.moveTo(x,y);dx.arc(x,y,len,dir-spread,dir+spread);dx.closePath();dx.fill();dx.stroke()}
-function flag(x,y,tx,ty,label,al){dx.strokeStyle='rgba(255,42,75,'+al+')';dx.fillStyle='rgba(255,42,75,'+al+')';dx.beginPath();dx.arc(x,y,5,0,7);dx.stroke();dx.beginPath();dx.moveTo(x,y);dx.lineTo(tx,ty);dx.lineTo(tx+(tx>x?40:-40),ty);dx.stroke();dx.font='10px JetBrains Mono';dx.textAlign=tx>x?'left':'right';dx.fillText(label,tx+(tx>x?4:-4),ty-5);dx.textAlign='left'}
+function flag(x,y,tx,ty,label,al){dx.strokeStyle='rgba(255,42,75,'+al+')';dx.fillStyle='rgba(255,42,75,'+al+')';dx.beginPath();dx.arc(x,y,5,0,7);dx.stroke();dx.beginPath();dx.moveTo(x,y);dx.lineTo(tx,ty);dx.lineTo(tx+(tx>x?40:-40),ty);dx.stroke();dx.font='600 10.5px JetBrains Mono';dx.fillStyle='#FFD7DD';dx.textAlign=tx>x?'left':'right';dx.fillText(label,tx+(tx>x?4:-4),ty-5);dx.textAlign='left'}
 function diag(now){const t=(now/1000)%15,ph=Math.floor(t/3);
  dx.clearRect(0,0,DW,DH);
  dx.strokeStyle='rgba(56,189,248,.06)';for(let x=0;x<DW;x+=28){dx.beginPath();dx.moveTo(x,0);dx.lineTo(x,DH);dx.stroke()}for(let y=0;y<DH;y+=28){dx.beginPath();dx.moveTo(0,y);dx.lineTo(DW,y);dx.stroke()}
@@ -434,7 +434,7 @@ function diag(now){const t=(now/1000)%15,ph=Math.floor(t/3);
  /* lidar dome */
  dx.strokeStyle='rgba(0,240,255,.9)';dx.beginPath();dx.arc(X,Y-30*s,11*s,0,7);dx.stroke();dx.beginPath();dx.moveTo(X,Y-30*s);dx.lineTo(X+Math.cos(sweep)*20*s,Y-30*s+Math.sin(sweep)*20*s);dx.stroke();
  /* flags */
- if(ph>=1&&ph<=2){const al=.6+.4*Math.sin(now/150);flag(X+52*s,Y-66*s,X+130*s,Y-140*s,'CURB CLIP . FR RIM',al);flag(X-10*s,Y+12*s,X-140*s,Y+90*s,'CABIN SPILL . SEAT 2',al);flag(X+8*s,Y-38*s,X+140*s,Y-20*s,'DOME SCUFF . 3% OCCL',al);
+ if(ph>=1&&ph<=2){const al=.82+.18*Math.sin(now/150);flag(X+52*s,Y-66*s,X+130*s,Y-140*s,'CURB CLIP . FR RIM',al);flag(X-10*s,Y+12*s,X-140*s,Y+90*s,'CABIN SPILL . SEAT 2',al);flag(X+8*s,Y-38*s,X+140*s,Y-20*s,'DOME SCUFF . 3% OCCL',al);
   dx.fillStyle='rgba(255,176,32,.95)';dx.font='11px JetBrains Mono';dx.fillText('YAW +0.41\u00B0 (SHOWN x15)',X-200*s,Y-200*s)}
  if(ph===2){dx.fillStyle='rgba(0,240,255,.9)';dx.font='11px JetBrains Mono';dx.fillText('\u2192 BAY 03 ADAS CAL . BAY 05 DETAIL',X-120*s,Y+230*s)}
  if(fixed){dx.fillStyle='rgba(0,240,255,.95)';dx.font='11px JetBrains Mono';dx.fillText(ph===3?'YAW 0.02\u00B0 . WITHIN TOLERANCE':'RETURN TO SERVICE . RECORD SEALED',X-120*s,Y+230*s)}
