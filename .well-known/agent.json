@@ -1,0 +1,91 @@
+{
+  "name": "Robotaxi Manager",
+  "description": "Neutral, full-lifecycle owner's operating system and physical uptime command layer for autonomous robotaxi fleets. Everything a robotaxi owner needs. No holds barred.",
+  "url": "https://robotaximanager.com",
+  "version": "1.0.0",
+  "protocolVersion": "0.3.0",
+  "provider": {
+    "organization": "Robotaxi Manager",
+    "founder": "Joe Perrone",
+    "url": "https://robotaximanager.com",
+    "contact": "mailto:joeperronebiz@gmail.com"
+  },
+  "capabilities": {
+    "discovery": true,
+    "documentation": true,
+    "intake": "email",
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultInputModes": [
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "text/markdown",
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "fleet-uptime-diagnostics",
+      "name": "Fleet Uptime Diagnostics",
+      "description": "Explains and coordinates physical uptime for autonomous fleets: collision and structural repair, lidar, radar, and camera recalibration, glass, tire and battery swap, and rapid cabin detailing and turnaround.",
+      "tags": [
+        "robotaxi",
+        "fleet uptime",
+        "ADAS calibration",
+        "lidar",
+        "radar",
+        "collision repair"
+      ]
+    },
+    {
+      "id": "blackout-resilience-architecture",
+      "name": "Blackout Resilience Architecture",
+      "description": "Describes Dual-Mesh Blackout Resilience: keeping autonomous fleets routed and dispatched when cellular or 5G networks, or grid power, fail.",
+      "tags": [
+        "blackout",
+        "resilience",
+        "dual-mesh",
+        "dispatch",
+        "autonomous fleet"
+      ]
+    },
+    {
+      "id": "v2g-arbitrage-modeling",
+      "name": "V2G Arbitrage Modeling",
+      "description": "Explains 24/7 fleet monetization: daytime autonomous ride orchestration, nighttime vehicle-to-grid (V2G) grid arbitrage, and depot logistics. Illustrative only; not results or projections.",
+      "tags": [
+        "V2G",
+        "vehicle-to-grid",
+        "energy",
+        "fleet monetization",
+        "depot logistics"
+      ]
+    },
+    {
+      "id": "forensic-black-box-claim-defense",
+      "name": "Forensic Black-Box Evidence and Claim Defense",
+      "description": "Explains cryptographically sealed vehicle event records used for incident review, insurance claims, and claim defense.",
+      "tags": [
+        "black box",
+        "forensic evidence",
+        "claim defense",
+        "insurance"
+      ]
+    },
+    {
+      "id": "founding-access-intake",
+      "name": "Founding Access Intake",
+      "description": "Directs robotaxi owners who want founding access to email joeperronebiz@gmail.com with fleet size, city, and what they need handled.",
+      "tags": [
+        "founding access",
+        "contact",
+        "intake"
+      ]
+    }
+  ],
+  "contact": "mailto:joeperronebiz@gmail.com",
+  "documentation": "https://robotaximanager.com/llms.txt",
+  "documentationUrl": "https://robotaximanager.com/llms-full.txt"
+}

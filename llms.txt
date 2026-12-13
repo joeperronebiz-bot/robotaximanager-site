@@ -1,0 +1,31 @@
+# Robotaxi Manager
+
+> Robotaxi Manager (https://robotaximanager.com) is the neutral, full-lifecycle owner's operating system and physical uptime command layer for autonomous robotaxi fleets. Everything a robotaxi owner needs. No holds barred. Founded by Joe Perrone (contact: joeperronebiz@gmail.com).
+
+Robotaxi Manager is built for the people and organizations that own robotaxi fleets, not for any single vehicle maker or network. It is designed to let an owner command the whole fleet lifecycle (dispatch, uptime, repair, energy, evidence, and revenue) without personally touching the day-to-day chaos.
+
+## Core thesis
+
+A robotaxi is only valuable while it is earning. Robotaxi Manager treats fleet ownership as an uptime, resilience, energy, and evidence problem, and provides one neutral command layer across software and physical operations so owners can own the fleet, own the uptime, and never touch the chaos.
+
+## Core pillars
+
+- **Dual-Mesh Blackout Resilience**: keeping autonomous fleets routed and dispatched when cellular or 5G networks, or grid power, fail, so a single network or power outage does not strand the fleet.
+- **Physical Uptime and Calibration**: collision and structural repair, lidar, radar, and camera recalibration, glass, tire and battery swap, and rapid cabin detailing and turnaround, so vehicles return to service safely and quickly.
+- **24/7 Fleet Monetization**: daytime autonomous ride orchestration, nighttime vehicle-to-grid (V2G) grid arbitrage, and zero-downtime depot logistics around the clock.
+- **Cryptographic Forensic Black-Box Evidence and Claim Defense**: tamper-evident, cryptographically sealed vehicle event records that support incident review, insurance claims, and claim defense.
+
+## Neutrality
+
+Robotaxi Manager is positioned as a neutral owner's OS, independent of any captive OEM software stack, so owners can run mixed fleets and keep control of their own data, evidence, and economics.
+
+## Status
+
+Robotaxi Manager is currently accepting requests for Founding Access. Founding owners get first access and a direct line to shape the OS around their fleet. Contact: mailto:joeperronebiz@gmail.com
+
+## Key resources
+
+- [Robotaxi Manager home](https://robotaximanager.com/): the interactive 2076 drone fly-through experience and founding access request.
+- [Full reference (llms-full.txt)](https://robotaximanager.com/llms-full.txt): comprehensive evergreen Q&A for AI answer engines.
+- [Agent card (agent.json)](https://robotaximanager.com/.well-known/agent.json): machine-readable description for autonomous agents.
+- [Sitemap](https://robotaximanager.com/sitemap.xml)
