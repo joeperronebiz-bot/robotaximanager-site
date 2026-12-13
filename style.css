@@ -162,7 +162,7 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;bac
   .svc i{margin:0 4px}
   .tele{font-size:9px;gap:8px;letter-spacing:.12em}
   .hint{font-size:8.5px;letter-spacing:.14em}
-  .co{width:150px;font-size:8px;letter-spacing:.08em}
+  .co{text-shadow:0 0 4px #01040a,0 0 10px #01040a,0 0 18px #01040a;width:150px;font-size:8px;letter-spacing:.08em}
   .co b{letter-spacing:.1em}
   .co.hideM{display:none}
   #dial{bottom:66px;grid-template-columns:1fr;gap:8px;width:calc(100vw - 72px);left:20px;transform:none;font-size:8.5px;letter-spacing:.1em}

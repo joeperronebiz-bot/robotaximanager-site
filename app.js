@@ -87,7 +87,7 @@ const SP = 44, NB = 11;
       float grid=1.-smoothstep(.0,.15,min(abs(fract(vW.x/8.)-.5),abs(fract(vW.z/8.)-.5)));
       c+=grid*.012*vec3(.2,.6,1.);
       float d=distance(vW.xz,uWaveC.xz); float dark=uBlack*step(d,uWaveR)*step(uRestoreR,d);
-      c*=1.-dark*.7; c+=exp(-abs(d-uWaveR)/4.)*uBlack*vec3(1.,.3,.05)*.55*step(uRestoreR,uWaveR-1.);
+      c*=1.-dark*.92; c+=exp(-abs(d-uWaveR)/4.)*uBlack*vec3(1.,.3,.05)*.55*step(uRestoreR,uWaveR-1.);
       c+=exp(-abs(d-uRestoreR)/6.)*uBlack*vec3(.1,.9,1.)*step(1.,uRestoreR);
       gl_FragColor=vec4(applyFog(c,length(vW-cameraPosition)),1.); }` });
   const g = new THREE.Mesh(new THREE.PlaneGeometry(5000, 5000).rotateX(-Math.PI / 2), m); scene.add(g);
@@ -124,7 +124,7 @@ const towers = [];
         float d=distance(vW.xz,uWaveC.xz);
         float dark=uBlack*step(d,uWaveR)*step(uRestoreR,d);
         float on=1.-dark;
-        vec3 col=vec3(.008,.011,.022)+vec3(.006,.014,.04)*vL.y;
+        vec3 col=(vec3(.008,.011,.022)+vec3(.006,.014,.04)*vL.y)*mix(1.,.08,dark);
         if(abs(n.y)<.5){
           float u = abs(n.x)>.5 ? vW.z : vW.x;
           vec2 g=vec2(u/2.4, vW.y/3.2);
@@ -144,7 +144,7 @@ const towers = [];
           vec3 finC = mix(vec3(0.,.95,1.), vec3(1.,.12,.55), step(.55,fract(vSeed*7.)));
           col += fin*finC*(1.05+.45*sin(uTime*2.+vW.y*.04))*on;
           // emergency crimson strobe inside dead zone
-          col += dark*vec3(.3,.0,.02)*win*step(.95,h)*(.5+.5*sin(uTime*9.+h*20.));
+          col += dark*vec3(.02,.0,.005)*win;
         } else { col += vec3(.01,.02,.05)*on; }
         float wave = step(uRestoreR, uWaveR-1.);
         col += exp(-abs(d-uWaveR)/4.)*uBlack*wave*vec3(1.,.28,.06)*.65;
@@ -211,7 +211,7 @@ const lanes = [];
         if(aMove.z<.5 && uBlack>.5){ float tf=uBlackStart+laneD/uWaveSpeed; if(t>tf && laneD>uRestoreR){ frozen=1.; t=tf; } }
         float s=mod(aMove.y + aLane.w*aMove.x*t, L)-L*.5;
         vec3 p = aLane.z<.5 ? vec3(aLane.x,aLane.y,s) : vec3(s,aLane.y,aLane.x);
-        vec3 lp=position; lp.z*= frozen>.5 ? 1. : 1.4+aMove.x*.09;
+        vec3 lp=position; lp.z*= frozen>.5 ? 1. : 1.4+aMove.x*.09; if(frozen>.5 && aMove.z<.5) lp.xy *= 2.4;
         if(aLane.z>.5) lp=lp.zyx;
         vec4 w=vec4(p+lp,1.);
         vType=aMove.z; vFrozen=frozen; vZ=position.z;
@@ -223,7 +223,8 @@ const lanes = [];
         vec3 c = vType<.5 ? oem : mesh;
         float boost=1.2;
         if(uBlack>.5){
-          if(vType<.5 && vFrozen>.5){ c=vec3(1.,.04,.06)*(.6+.4*sin(uTime*10.)); boost=1.; }
+          if(vType<.5 && vFrozen>.5){ c=vec3(1.,.08,.05)*(.85+.35*sin(uTime*10.)); boost=4.; }
+          if(vType<.5 && vFrozen<.5 && uBlack>.5){ c*=.7; }
           if(vType>.5){ c=mix(vec3(.2,1.,1.),vec3(1.,.75,.2),step(.5,fract(gl_FragCoord.x*.0))+step(0.,sin(uTime*3.+vF*.05))*.6); boost=1.25; }
         }
         float f=1.-exp(-pow(vF*uFogD,2.));
@@ -279,7 +280,7 @@ const depots = [[-66, 0, 110], [66, 0, -22], [-110, 0, -154], [154, 0, 110], [22
       void main(){ if(vA<.01) discard; float pulse=pow(fract(vU*2.-uTime*1.6+vH),6.);
         vec3 c=mix(vec3(.2,1.,1.),vec3(1.,.78,.22),step(.5,vH));
         float fo=1.-exp(-pow(vF*uFogD*.6,2.));
-        gl_FragColor=vec4(c*(.75+pulse*3.)*vA*(1.-fo),1.); }` });
+        gl_FragColor=vec4(c*(1.25+pulse*3.2)*vA*(1.-fo),1.); }` });
   arcs.forEach(([a, b], i) => {
     const mid = a.clone().add(b).multiplyScalar(0.5); mid.y = Math.max(a.y, b.y) + a.distanceTo(b) * 0.35;
     const geo = new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, mid, b), 48, 0.5, 5, false);
@@ -293,13 +294,13 @@ const depots = [[-66, 0, 110], [66, 0, -22], [-110, 0, -154], [154, 0, 110], [22
 // ---------------- shockwave sphere + ring + debris ----------------
 const wave = new THREE.Group(); scene.add(wave);
 {
-  const sm = mat({ ...ADD, side: THREE.DoubleSide,
+  const sm = mat({ ...ADD, side: THREE.FrontSide,
     vertexShader: `varying vec3 vN; varying vec3 vW; varying vec3 vP; void main(){ vP=position; vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vN=normalize(mat3(modelMatrix)*normal); gl_Position=projectionMatrix*viewMatrix*w; }`,
     fragmentShader: `varying vec3 vN; varying vec3 vW; varying vec3 vP; void main(){
       vec3 v=normalize(cameraPosition-vW); float fr=pow(1.-abs(dot(normalize(vN),v)),2.5);
       float bands=.5+.5*sin(vP.y*40.-uTime*8.); float n=fbm(vP.xz*6.+uTime*.6);
       float life=1.-smoothstep(250.,1500.,uWaveR);
-      vec3 c=mix(vec3(1.,.06,.05),vec3(1.,.62,.12),n)*(fr*.55+.008+bands*.08*fr);
+      vec3 c=mix(vec3(1.,.06,.05),vec3(1.,.62,.12),n)*(fr*.32+.004+bands*.05*fr);
       gl_FragColor=vec4(c*life*uBlack*step(uRestoreR,uWaveR-1.)*step(.5,vP.y+.5),1.); }` });
   const sphere = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 48), sm); sphere.frustumCulled = false; wave.add(sphere);
   const rm = mat({ ...ADD, side: THREE.DoubleSide,
@@ -387,7 +388,7 @@ const portal = new THREE.Group(); portal.position.copy(PORTAL_POS); portal.rotat
     vertexShader: `varying vec2 vUv; varying vec3 vP; void main(){ vUv=uv; vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
     fragmentShader: `uniform vec3 uCol; varying vec2 vUv; varying vec3 vP; void main(){
       float run=pow(fract(vUv.x*2.-uTime*.5),8.)*4.;
-      gl_FragColor=vec4(uCol*(.28+run*.45),1.); }` });
+      gl_FragColor=vec4(uCol*(.23+run*.37),1.); }` });
   // tall rectangular door frame of light, nested and receding
   for (let i = 0; i < 7; i++) {
     const w = 34 + i * 9, h = 56 + i * 12;
@@ -440,9 +441,9 @@ let scanSheet, lidarSpin, wheels = [];
     vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
     fragmentShader: `varying vec2 vUv; void main(){ float d=step(.5,fract(vUv.x*90.)); float f=pow(fract(vUv.x*2.+uTime*.4),12.)*4.;
       gl_FragColor=vec4(vec3(.15,1.,.8)*(.35+d*.5+f)*.45,1.); }` });
-  [-46, -24, 24, 46].forEach(z => { const r = new THREE.Mesh(new THREE.TorusGeometry(34, 0.35, 6, 160), hm); r.position.set(0, C.y, z); bay.add(r); });
+  [-46, -24, 24, 46].forEach(z => { const r = new THREE.Mesh(new THREE.TorusGeometry(44, 0.35, 6, 160), hm); r.position.set(0, C.y, z); bay.add(r); });
   // laser rails
-  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; const l = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 140), i % 2 ? gmD : emD); l.position.set(Math.cos(a) * 34, C.y + Math.sin(a) * 34, 0); bay.add(l); }
+  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; const l = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 140), i % 2 ? gmD : emD); l.position.set(Math.cos(a) * 44, C.y + Math.sin(a) * 44, 0); bay.add(l); }
   // scanning laser sheet
   const sm = mat({ ...ADD, side: THREE.DoubleSide,
     vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
@@ -943,7 +944,19 @@ function positionCallouts() {
     html += '<path d="M' + ax.toFixed(1) + ' ' + ay.toFixed(1) + ' L' + mx.toFixed(1) + ' ' + ay.toFixed(1) + ' L' + q.px.toFixed(1) + ' ' + q.py.toFixed(1) + '"/>';
     html += '<circle cx="' + q.px.toFixed(1) + '" cy="' + q.py.toFixed(1) + '" r="5"/><circle class="c2" cx="' + q.px.toFixed(1) + '" cy="' + q.py.toFixed(1) + '" r="1.8"/>';
   });
-  place(L, 'L'); place(Rr, 'R');
+  if (isMobile) {
+    const all = pts.slice().sort((a, b) => a.py - b.py);
+    const x = 20, cw = 150, y0 = H * 0.60, g = 56;
+    all.forEach((q, i) => {
+      const y = y0 + i * g;
+      q.c.el.style.left = x + 'px'; q.c.el.style.top = y + 'px';
+      q.c.el.classList.add('L'); q.c.el.classList.remove('R');
+      q.c.el.style.opacity = q.ok ? 1 : 0.25; if (!q.ok) return;
+      const ax = x + cw, ay = y, mx = ax + 18 + i * 8;
+      html += '<path d="M' + ax.toFixed(1) + ' ' + ay.toFixed(1) + ' L' + mx.toFixed(1) + ' ' + ay.toFixed(1) + ' L' + q.px.toFixed(1) + ' ' + q.py.toFixed(1) + '"/>';
+      html += '<circle cx="' + q.px.toFixed(1) + '" cy="' + q.py.toFixed(1) + '" r="5"/><circle class="c2" cx="' + q.px.toFixed(1) + '" cy="' + q.py.toFixed(1) + '" r="1.8"/>';
+    });
+  } else { place(L, 'L'); place(Rr, 'R'); }
   coSvg.innerHTML = html;
 }
 
