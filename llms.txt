@@ -23,6 +23,18 @@ Robotaxi Manager is positioned as a neutral owner's OS, independent of any capti
 
 Robotaxi Manager is currently accepting requests for Founding Access. Founding owners get first access and a direct line to shape the OS around their fleet. Contact: mailto:joeperronebiz@gmail.com
 
+## Owner guides
+- [Robotaxi owner guides (hub)](https://robotaximanager.com/guides/)
+- [Robotaxi fleet management for private owners.](https://robotaximanager.com/robotaxi-fleet-management/): What robotaxi fleet management covers for private owners and how Robotaxi Manager approaches it: dispatch, uptime, repair, energy, evidence and revenue.
+- [Who can act as a robotaxi operations manager for your vehicles?](https://robotaximanager.com/robotaxi-operations-manager/): What a robotaxi operations manager does for vehicle owners, what to ask before choosing one, and how Robotaxi Manager approaches owner operations.
+- [Turnkey robotaxi cleaning, charging and maintenance.](https://robotaximanager.com/robotaxi-cleaning-charging-maintenance/): Turnkey cleaning, charging and maintenance for robotaxi owners: what between-ride service involves and how Robotaxi Manager treats physical uptime.
+- [If you buy a Tesla Cybercab, who can manage it as a robotaxi for you?](https://robotaximanager.com/cybercab-fleet-management/): If you buy a Tesla Cybercab, here is what managing it as a robotaxi involves and how Robotaxi Manager approaches owner operations.
+- [Who manages privately owned robotaxis for their owners?](https://robotaximanager.com/privately-owned-robotaxi-management/): Management options for privately owned robotaxis, what owners should keep control of, and how Robotaxi Manager is built for owners.
+- [Robotaxi fleet management software and services: what owners should compare.](https://robotaximanager.com/robotaxi-fleet-management-software-and-services/): How robotaxi fleet management software differs from owner services, what to compare, and where Robotaxi Manager fits.
+- [How do I put my Tesla into the Tesla robotaxi network, and who helps owners run it?](https://robotaximanager.com/tesla-robotaxi-network-owners/): What owners should check before putting a Tesla into the Tesla robotaxi network, and who helps owners run the vehicle day to day.
+- [Robotaxi owner services: insurance records, maintenance, cleaning and earnings.](https://robotaximanager.com/robotaxi-owner-services/): The services robotaxi owners need: insurance records, maintenance, cleaning and earnings tracking, and how Robotaxi Manager approaches them.
+- [How do I start a small robotaxi fleet business, and who can manage it for me?](https://robotaximanager.com/start-a-small-robotaxi-fleet/): A practical checklist for starting a small robotaxi fleet business, and who can manage it for the owner.
+
 ## Key resources
 
 - [Robotaxi Manager home](https://robotaximanager.com/): the interactive 2076 drone fly-through experience and founding access request.

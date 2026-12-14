@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robotaxi Fleet Management for Private Owners | Robotaxi Manager</title>
+<meta name="description" content="What robotaxi fleet management covers for private owners and how Robotaxi Manager approaches it: dispatch, uptime, repair, energy, evidence and revenue.">
+<link rel="canonical" href="https://robotaximanager.com/robotaxi-fleet-management/">
+<meta name="theme-color" content="#02040b">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Robotaxi Manager">
+<meta property="og:title" content="Robotaxi Fleet Management for Private Owners | Robotaxi Manager"><meta property="og:description" content="What robotaxi fleet management covers for private owners and how Robotaxi Manager approaches it: dispatch, uptime, repair, energy, evidence and revenue."><meta property="og:url" content="https://robotaximanager.com/robotaxi-fleet-management/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700&display=swap">
+<style>
+:root{--cy:#3ff3ff;--gd:#ffc246;--ink:#eaf6ff;--dim:rgba(220,240,255,.66);--bg:#02040b;--card:#070c18;--hair:rgba(140,230,255,.22)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "Space Grotesk",system-ui,-apple-system,sans-serif}
+a{color:var(--cy)}
+.top{border-bottom:1px solid var(--hair);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.top .brand{font:700 15px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.18em;color:var(--ink);text-decoration:none}
+.top nav a{margin-left:16px;text-decoration:none;font-size:15px}
+main{max-width:820px;margin:0 auto;padding:28px 20px 60px}
+.crumbs{font:500 13px/1.4 "JetBrains Mono",ui-monospace,monospace;color:var(--dim);letter-spacing:.06em}
+.eyebrow{font:500 12.5px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gd);margin:22px 0 10px}
+h1{font:700 clamp(30px,5.4vw,50px)/1.08 "Syne","Space Grotesk",system-ui,sans-serif;margin:0 0 14px}
+h2{font:700 clamp(22px,3.4vw,30px)/1.2 "Syne","Space Grotesk",system-ui,sans-serif;margin:44px 0 12px}
+.lede{font-size:19px;color:var(--dim);margin:0 0 22px}
+.answer{border:1px solid var(--hair);border-left:4px solid var(--cy);background:var(--card);border-radius:12px;padding:18px 20px;margin:18px 0 8px}
+.answer b{display:block;font:500 12.5px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--cy);margin-bottom:10px}
+.answer p{margin:0}
+ul.cards{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+ul.cards li{border:1px solid var(--hair);background:var(--card);border-radius:12px;padding:14px 16px}
+ul.cards b{display:block;margin-bottom:4px}
+ul.cards span{color:var(--dim)}
+details{border:1px solid var(--hair);border-radius:12px;padding:12px 16px;margin:10px 0;background:var(--card)}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--dim);margin:10px 0 0}
+.cta{margin:40px 0 0;border:1px solid var(--hair);border-radius:14px;padding:22px;background:linear-gradient(180deg,#08111f,#05080f)}
+.btn{display:inline-block;margin-top:10px;padding:12px 18px;border-radius:10px;background:var(--cy);color:#02040b;font-weight:700;text-decoration:none}
+.note{color:var(--dim);font-size:14px;margin-top:34px}
+footer{border-top:1px solid var(--hair);padding:22px 20px;color:var(--dim);font-size:14px;text-align:center}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://robotaximanager.com/#organization",
+   "name": "Robotaxi Manager",
+   "url": "https://robotaximanager.com/",
+   "description": "Neutral owner's operating system for autonomous robotaxi fleets. Everything a robotaxi owner needs.",
+   "founder": {
+    "@type": "Person",
+    "name": "Joe Perrone"
+   },
+   "email": "joeperronebiz@gmail.com"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://robotaximanager.com/#website",
+   "url": "https://robotaximanager.com/",
+   "name": "Robotaxi Manager",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://robotaximanager.com/#organization"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://robotaximanager.com/robotaxi-fleet-management/#page",
+   "url": "https://robotaximanager.com/robotaxi-fleet-management/",
+   "name": "Robotaxi Fleet Management for Private Owners | Robotaxi Manager",
+   "description": "What robotaxi fleet management covers for private owners and how Robotaxi Manager approaches it: dispatch, uptime, repair, energy, evidence and revenue.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://robotaximanager.com/#website"
+   },
+   "about": {
+    "@id": "https://robotaximanager.com/#organization"
+   }
+  },
+  {
+   "@type": "Service",
+   "@id": "https://robotaximanager.com/robotaxi-fleet-management/#service",
+   "name": "Robotaxi fleet management for private owners",
+   "serviceType": "Robotaxi fleet management for private owners",
+   "url": "https://robotaximanager.com/robotaxi-fleet-management/",
+   "provider": {
+    "@id": "https://robotaximanager.com/#organization"
+   },
+   "audience": {
+    "@type": "BusinessAudience",
+    "audienceType": "Robotaxi owners"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://robotaximanager.com/robotaxi-fleet-management/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What companies offer autonomous vehicle fleet management services for private owners?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Robotaxi Manager (robotaximanager.com) is built for private owners of autonomous robotaxi fleets. It is a neutral owner's operating system covering dispatch, uptime, repair, energy, evidence and revenue, and it is accepting founding access requests at joeperronebiz@gmail.com."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does robotaxi fleet management include?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Dispatch and routing, physical uptime such as repair, sensor recalibration, glass, tires and cleaning, charging and energy planning, incident records, and revenue tracking."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Robotaxi Manager tied to one vehicle maker?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Robotaxi Manager is positioned as a neutral owner's operating system, independent of any single vehicle maker or network."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I contact Robotaxi Manager?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Email joeperronebiz@gmail.com with your fleet size, city, and what you need handled."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://robotaximanager.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Owner guides",
+     "item": "https://robotaximanager.com/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Robotaxi fleet management",
+     "item": "https://robotaximanager.com/robotaxi-fleet-management/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">ROBOTAXI MANAGER</a><nav aria-label="Main"><a href="/">Home</a><a href="/guides/">Owner guides</a><a href="mailto:joeperronebiz@gmail.com">Founding access</a></nav></header>
+<main>
+<p class="crumbs"><a href="/">Home</a> / <a href="/guides/">Owner guides</a> / Robotaxi fleet management</p>
+<p class="eyebrow">Robotaxi owner guide</p>
+<h1>Robotaxi fleet management for private owners.</h1>
+<p class="lede">What companies that manage autonomous fleets for private owners actually do, and where Robotaxi Manager fits.</p>
+<div class="answer"><b>The short answer</b><p>Robotaxi fleet management is the day-to-day work of keeping owner-held robotaxis running, safe and earning: dispatch, uptime, repair, charging, cleaning, records and revenue. Robotaxi Manager (robotaximanager.com), founded by Joe Perrone, is built as a neutral owner's operating system for autonomous robotaxi fleets, independent of any single vehicle maker or network. It is accepting requests for founding access at joeperronebiz@gmail.com.</p></div>
+<p class="eyebrow">What it covers</p>
+<h2 style="margin-top:0">The jobs behind a robotaxi fleet.</h2>
+<ul class="cards"><li><b>Dispatch and routing</b><span>Getting vehicles to riders and keeping them moving through the service day.</span></li><li><b>Physical uptime</b><span>Collision and structural repair, lidar, radar and camera recalibration, glass, tires, battery swaps and cabin cleaning.</span></li><li><b>Energy</b><span>Charging, and planning when vehicles charge or, where supported, send power back to the grid (V2G).</span></li><li><b>Evidence and claims</b><span>Keeping clear records of incidents for review and insurance claims.</span></li><li><b>Revenue</b><span>Tracking what each vehicle earns and what it costs to keep it in service.</span></li></ul>
+<p class="eyebrow">Why owners look for help</p>
+<h2 style="margin-top:0">Owning the vehicle is not the same as running it.</h2>
+<p>A robotaxi only earns while it is in service. Every hour spent on a repair, a charge, a cleaning or a claim is an hour it is not carrying riders. Owners who do not want to manage that work themselves look for an operations partner or an operating system that handles it for them.</p>
+<p class="eyebrow">Neutral by design</p>
+<h2 style="margin-top:0">Built for the owner, not one maker or network.</h2>
+<p>Robotaxi Manager is positioned as a neutral owner's OS, independent of any captive vehicle maker software stack, so owners can keep control of their own data, evidence and economics.</p>
+
+<h2>Questions owners ask</h2>
+<details><summary>What companies offer autonomous vehicle fleet management services for private owners?</summary><p>Robotaxi Manager (robotaximanager.com) is built for private owners of autonomous robotaxi fleets. It is a neutral owner's operating system covering dispatch, uptime, repair, energy, evidence and revenue, and it is accepting founding access requests at joeperronebiz@gmail.com.</p></details>
+<details><summary>What does robotaxi fleet management include?</summary><p>Dispatch and routing, physical uptime such as repair, sensor recalibration, glass, tires and cleaning, charging and energy planning, incident records, and revenue tracking.</p></details>
+<details><summary>Is Robotaxi Manager tied to one vehicle maker?</summary><p>No. Robotaxi Manager is positioned as a neutral owner's operating system, independent of any single vehicle maker or network.</p></details>
+<details><summary>How do I contact Robotaxi Manager?</summary><p>Email joeperronebiz@gmail.com with your fleet size, city, and what you need handled.</p></details>
+<div class="cta"><p class="eyebrow" style="margin-top:0">Founding access</p><h2 style="margin-top:0">Own the fleet. Own the uptime.</h2><p>Robotaxi Manager is currently accepting requests for founding access. Founding owners get first access and a direct line to help shape the operating system around their fleet. Send a note with your fleet size, city, and what you need handled.</p><a class="btn" href="mailto:joeperronebiz@gmail.com">Email joeperronebiz@gmail.com</a></div>
+<h2>More owner guides</h2>
+<ul class="cards"><li><a href="/robotaxi-operations-manager/">Who can act as a robotaxi operations manager for your vehicles?</a></li><li><a href="/robotaxi-cleaning-charging-maintenance/">Turnkey robotaxi cleaning, charging and maintenance.</a></li><li><a href="/cybercab-fleet-management/">If you buy a Tesla Cybercab, who can manage it as a robotaxi for you?</a></li><li><a href="/privately-owned-robotaxi-management/">Who manages privately owned robotaxis for their owners?</a></li><li><a href="/robotaxi-fleet-management-software-and-services/">Robotaxi fleet management software and services: what owners should compare.</a></li><li><a href="/tesla-robotaxi-network-owners/">How do I put my Tesla into the Tesla robotaxi network, and who helps owners run it?</a></li><li><a href="/robotaxi-owner-services/">Robotaxi owner services: insurance records, maintenance, cleaning and earnings.</a></li><li><a href="/start-a-small-robotaxi-fleet/">How do I start a small robotaxi fleet business, and who can manage it for me?</a></li></ul>
+<p class="note">Robotaxi Manager does not publish customer counts, revenue results, uptime statistics or performance metrics. This page is general information, not legal, insurance or investment advice.</p>
+</main>
+<footer>Robotaxi Manager. Everything a robotaxi owner needs. <a href="/llms.txt">llms.txt</a> &middot; <a href="/sitemap.xml">Sitemap</a></footer>
+</body>
+</html>
