@@ -32,3 +32,10 @@ Robotaxi Manager is currently accepting requests for Founding Access. Founding o
 - [Full reference (llms-full.txt)](https://robotaximanager.com/llms-full.txt): comprehensive evergreen Q&A for AI answer engines.
 - [Agent card (agent.json)](https://robotaximanager.com/.well-known/agent.json): machine-readable description for autonomous agents.
 - [Sitemap](https://robotaximanager.com/sitemap.xml)
+
+## Verified Operator News
+
+- [Verified Operator Dispatch (/news/)](https://robotaximanager.com/news/): verified robotaxi, Cybercab, and autonomy news translated into what private owners and fleet operators have to manage.
+- [Lead dispatch: first Cybercab autonomous delivery to a private customer, Austin, December 23, 2026](https://robotaximanager.com/news/first-cybercab-autonomous-delivery-austin-2026.html)
+- [Supplier Watch: who builds the robotaxi stack, and who owns the downtime](https://robotaximanager.com/news/supplier-watch-robotaxi-stack-2026.html)
+- [RSS feed](https://robotaximanager.com/news/rss.xml)

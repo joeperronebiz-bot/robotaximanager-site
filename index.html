@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&family=Space+Grotesk:wght@300;400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./dispatch-home.css">
 <link rel="canonical" href="https://robotaximanager.com/">
 <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://robotaximanager.com/llms.txt">
 <link rel="alternate" type="application/json" title="Agent Card" href="https://robotaximanager.com/.well-known/agent.json">
@@ -231,7 +232,7 @@ noscript .seo-noscript{display:block;position:relative;padding:24px;background:#
 
 <!-- ============ HUD ============ -->
 <header class="hud hud-tl">
-  <div class="wordmark">ROBOTAXI MANAGER <b>// 2076</b></div>
+  <div class="wordmark">ROBOTAXI MANAGER <b>// 2076</b><a class="navlink" href="/news/">NEWS / DISPATCH</a></div>
   <div class="readouts mono">
     <span id="hudZone">ZONE 01 · ORBIT</span>
     <span>ALT <b id="hudAlt">412</b>M</span>
@@ -301,7 +302,7 @@ noscript .seo-noscript{display:block;position:relative;padding:24px;background:#
     <h2>FULL PHYSICAL UPTIME. <span class="cy">EVERY LAYER.</span></h2>
   </section>
 
-  <p id="svc" class="svc mono">Collision + structural repair <i>/</i> Lidar + radar recalibration <i>/</i> Glass <i>/</i> Rapid cabin detailing + turnaround <i>/</i> Tire + battery swap <i>/</i> Forensic black-box evidence + claim defense <i>/</i> Rapid field rescue + door override <i>/</i> Autonomous charging-run + queue dispatch <i>/</i> Tire-failure halt + flatbed recovery</p>
+  <p id="svc" class="svc mono" data-anchor="services"><span id="services"></span>Collision + structural repair <i>/</i> Lidar + radar recalibration <i>/</i> Glass <i>/</i> Rapid cabin detailing + turnaround <i>/</i> Tire + battery swap <i>/</i> Forensic black-box evidence + claim defense <i>/</i> Rapid field rescue + door override <i>/</i> Autonomous charging-run + queue dispatch <i>/</i> Tire-failure halt + flatbed recovery</p>
 
   <section class="zt z4" data-a="0.70" data-b="0.875">
     <p class="kick mono">ZONE 04 // 4D V2G MEGAWATT REACTOR</p>
@@ -343,6 +344,51 @@ noscript .seo-noscript{display:block;position:relative;padding:24px;background:#
 
 <div id="progress"><i id="progFill"></i></div>
 
+
+<!-- ============ VERIFIED OPERATOR DISPATCH (added Dec 25, 2026) ============ -->
+<aside id="dispatchCard" aria-label="Verified Operator Dispatch">
+  <p class="dk mono"><i></i>Verified Operator Dispatch · Dec 23, 2026</p>
+  <a class="dt" href="/news/first-cybercab-autonomous-delivery-austin-2026.html">The first Cybercab delivered itself to a private customer. It stopped at the curb.</a>
+  <p class="ds">Austin, Dec 23: Matt Holm's Cybercab drove itself from Gigafactory Texas to his street. He had to inch it into the driveway himself. Here is what private owners now have to manage.</p>
+  <div class="dl mono"><a href="/news/first-cybercab-autonomous-delivery-austin-2026.html">Read the dispatch →</a><a class="alt" href="/news/">All robotaxi and Cybercab news →</a></div>
+</aside>
+
+<aside id="milesPanel" class="mono" aria-label="Autonomous miles counter">
+  <div class="mk">Autonomous Miles · Published Record</div>
+  <div class="mrow"><span>Tesla FSD (Supervised)</span><b data-tesla-proj>19,399,380,145</b></div>
+  <div class="mrow"><span>Waymo rider-only, thru Sep 2026</span><b>339.1M</b></div>
+  <p class="mnote">Tesla baseline 19,399,380,145 as displayed on <a href="https://www.tesla.com/fsd/safety" target="_blank" rel="noopener">tesla.com/fsd/safety</a> on Dec 25, 2026. The ticking Tesla figure adds an estimated ~45.2M miles/day run rate (<a href="https://elonomist.com/charts/fsd-supervised-miles-19-billion" target="_blank" rel="noopener">Elonomist</a>, Nov 23 to Dec 21). Projection, not live Tesla telemetry. Waymo: <a href="https://waymo.com/safety/impact/" target="_blank" rel="noopener">Waymo Safety Impact</a>. <a href="#" id="supplierOpen">RT &amp; CC Supplier Matrix</a></p>
+</aside>
+
+<div id="tickerBar" class="mono" aria-label="Robotaxi and Cybercab ecosystem ticker. Links open live quotes. Informational only, not financial advice.">
+  <div class="tl">ECOSYSTEM WATCH</div>
+  <div class="tw"><div class="tt"><a href="https://finance.yahoo.com/quote/TSLA/" target="_blank" rel="noopener"><b>TSLA</b> Cybercab maker</a><a href="https://finance.yahoo.com/quote/GOOGL/" target="_blank" rel="noopener"><b>GOOGL</b> Waymo parent</a><a href="https://finance.yahoo.com/quote/AMZN/" target="_blank" rel="noopener"><b>AMZN</b> Zoox parent</a><a href="https://finance.yahoo.com/quote/NVDA/" target="_blank" rel="noopener"><b>NVDA</b> AI compute</a><a href="https://finance.yahoo.com/quote/MBLY/" target="_blank" rel="noopener"><b>MBLY</b> Self-driving systems</a><a href="https://finance.yahoo.com/quote/QCOM/" target="_blank" rel="noopener"><b>QCOM</b> Snapdragon Ride</a><a href="https://finance.yahoo.com/quote/APTV/" target="_blank" rel="noopener"><b>APTV</b> Motional JV</a><a href="https://finance.yahoo.com/quote/MGA/" target="_blank" rel="noopener"><b>MGA</b> Tier-1 supplier</a><a href="https://finance.yahoo.com/quote/ON/" target="_blank" rel="noopener"><b>ON</b> Camera sensors</a><a href="https://finance.yahoo.com/quote/UBER/" target="_blank" rel="noopener"><b>UBER</b> Ride network</a><a tabindex="-1" aria-hidden="true" href="https://finance.yahoo.com/quote/TSLA/" target="_blank" rel="noopener"><b>TSLA</b> Cybercab maker</a><a tabindex="-1" aria-hidden="true" href="https://finance.yahoo.com/quote/GOOGL/" target="_blank" rel="noopener"><b>GOOGL</b> Waymo parent</a><a tabindex="-1" aria-hidden="true" href="https://finance.yahoo.com/quote/AMZN/" target="_blank" rel="noopener"><b>AMZN</b> Zoox parent</a><a tabindex="-1" aria-hidden="true" href="https://finance.yahoo.com/quote/NVDA/" target="_blank" rel="noopener"><b>NVDA</b> AI compute</a><a tabindex="-1" aria-hidden="true" href="https://finance.yahoo.com/quote/MBLY/" target="_blank" rel="noopener"><b>MBLY</b> Self-driving systems</a><a tabindex="-1" aria-hidden="true" href="https://finance.yahoo.com/quote/QCOM/" target="_blank" rel="noopener"><b>QCOM</b> Snapdragon Ride</a><a tabindex="-1" aria-hidden="true" href="https://finance.yahoo.com/quote/APTV/" target="_blank" rel="noopener"><b>APTV</b> Motional JV</a><a tabindex="-1" aria-hidden="true" href="https://finance.yahoo.com/quote/MGA/" target="_blank" rel="noopener"><b>MGA</b> Tier-1 supplier</a><a tabindex="-1" aria-hidden="true" href="https://finance.yahoo.com/quote/ON/" target="_blank" rel="noopener"><b>ON</b> Camera sensors</a><a tabindex="-1" aria-hidden="true" href="https://finance.yahoo.com/quote/UBER/" target="_blank" rel="noopener"><b>UBER</b> Ride network</a></div></div>
+</div>
+
+<div id="supplierPanel" hidden>
+  <div class="glass" role="dialog" aria-modal="true" aria-labelledby="spTitle">
+    <button class="x mono" id="spClose" aria-label="Close">CLOSE ✕</button>
+    <p class="kick mono">ECOSYSTEM // RT &amp; CC SUPPLIER MATRIX</p>
+    <h3 id="spTitle">Who builds the robotaxi and Cybercab stack.</h3>
+    <table>
+      <thead><tr><th>Ticker</th><th>Role</th><th>Quote</th></tr></thead>
+      <tbody>
+        <tr><td class="t">TSLA</td><td>Tesla builds the Cybercab and runs the Tesla Robotaxi service.</td><td><a href="https://finance.yahoo.com/quote/TSLA/" target="_blank" rel="noopener">Yahoo Finance</a></td></tr>
+        <tr><td class="t">GOOGL</td><td>Alphabet, parent of Waymo.</td><td><a href="https://finance.yahoo.com/quote/GOOGL/" target="_blank" rel="noopener">Yahoo Finance</a></td></tr>
+        <tr><td class="t">AMZN</td><td>Amazon, parent of Zoox.</td><td><a href="https://finance.yahoo.com/quote/AMZN/" target="_blank" rel="noopener">Yahoo Finance</a></td></tr>
+        <tr><td class="t">NVDA</td><td>NVIDIA: AI training, simulation, and in-vehicle computing for robotaxi programs.</td><td><a href="https://finance.yahoo.com/quote/NVDA/" target="_blank" rel="noopener">Yahoo Finance</a></td></tr>
+        <tr><td class="t">MBLY</td><td>Mobileye: self-driving systems supplier, with plans for its own robotaxi business.</td><td><a href="https://finance.yahoo.com/quote/MBLY/" target="_blank" rel="noopener">Yahoo Finance</a></td></tr>
+        <tr><td class="t">QCOM</td><td>Qualcomm: Snapdragon Ride ADAS and automated driving platform.</td><td><a href="https://finance.yahoo.com/quote/QCOM/" target="_blank" rel="noopener">Yahoo Finance</a></td></tr>
+        <tr><td class="t">APTV</td><td>Aptiv: automotive technology supplier, Motional joint venture with Hyundai.</td><td><a href="https://finance.yahoo.com/quote/APTV/" target="_blank" rel="noopener">Yahoo Finance</a></td></tr>
+        <tr><td class="t">MGA</td><td>Magna: tier-1 automotive supplier and contract vehicle manufacturer.</td><td><a href="https://finance.yahoo.com/quote/MGA/" target="_blank" rel="noopener">Yahoo Finance</a></td></tr>
+        <tr><td class="t">ON</td><td>onsemi: automotive camera image sensors.</td><td><a href="https://finance.yahoo.com/quote/ON/" target="_blank" rel="noopener">Yahoo Finance</a></td></tr>
+        <tr><td class="t">UBER</td><td>Uber: ride-hail network with many robotaxi partners.</td><td><a href="https://finance.yahoo.com/quote/UBER/" target="_blank" rel="noopener">Yahoo Finance</a></td></tr>
+      </tbody>
+    </table>
+    <p class="sn">Tickers and analysis are informational only, not financial advice. No prices are shown here. Each ticker opens its live quote page. Full matrix and supplier analysis: <a href="/news/#suppliers">Verified Operator Dispatch</a>.</p>
+  </div>
+</div>
+
 <!-- Founding access modal -->
 <div id="modal" hidden>
   <div class="glass" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -371,6 +417,7 @@ noscript .seo-noscript{display:block;position:relative;padding:24px;background:#
     <li>Tire-Failure Halt and Flatbed Recovery: wheel and tire fault alerts, safe-stop response, rapid flatbed recovery, mobile wheel and tire replacement, and physical safety sign-off before return to service.</li>
   </ul>
   <p>Own the fleet. Own the uptime. Never touch the chaos. Request founding access: <a href="mailto:joeperronebiz@gmail.com?subject=Robotaxi%20Manager%20Founding%20Access">joeperronebiz@gmail.com</a>. Machine-readable references: <a href="/llms.txt">llms.txt</a>, <a href="/llms-full.txt">llms-full.txt</a>, <a href="/.well-known/agent.json">agent.json</a>.</p>
+  <p>Verified Operator Dispatch: <a href="/news/">verified robotaxi, Cybercab, and autonomy news</a>, including the <a href="/news/first-cybercab-autonomous-delivery-austin-2026.html">December 23, 2026 first Cybercab autonomous delivery to a private customer in Austin</a>. RSS feed: <a href="/news/rss.xml">/news/rss.xml</a>.</p>
   <section aria-label="Frequently asked questions">
     <h3>What is Robotaxi Manager?</h3>
     <p>Robotaxi Manager is the neutral, full-lifecycle owner's operating system and physical uptime command layer for autonomous robotaxi fleets. Everything a robotaxi owner needs. No holds barred.</p>
@@ -413,5 +460,39 @@ noscript .seo-noscript{display:block;position:relative;padding:24px;background:#
 </div>
 </noscript>
 <script type="module" src="./app.js"></script>
+<script src="/news/dispatch.js" defer></script>
+<script>
+(function () {
+  function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
+  ready(function () {
+    var card = document.getElementById('dispatchCard');
+    var panel = document.getElementById('milesPanel');
+    var bar = document.getElementById('tickerBar');
+    var zone = document.getElementById('hudZone');
+    // Keep the first view front and center; step the card back once the flight moves past the opening zones.
+    function sync() {
+      var z = zone ? zone.textContent : '';
+      var early = /ZONE 0?1/.test(z) || /ZONE 0?2/.test(z) || z === '';
+      if (card) card.classList.toggle('min', !early);
+      var first = /ZONE 0?1/.test(z) || z === '';
+      [panel, bar].forEach(function (el) { if (el) el.classList.toggle('hide', !first); });
+    }
+    sync();
+    if (zone && window.MutationObserver) new MutationObserver(sync).observe(zone, { childList: true, characterData: true, subtree: true });
+    ['#dispatchCard', '#milesPanel', '#tickerBar', '#supplierPanel'].forEach(function (sel) {
+      var el = document.querySelector(sel); if (!el) return;
+      ['wheel', 'pointerdown', 'touchstart'].forEach(function (ev) { el.addEventListener(ev, function (e) { e.stopPropagation(); }, { passive: true }); });
+    });
+    var sp = document.getElementById('supplierPanel');
+    var open = document.getElementById('supplierOpen');
+    var close = document.getElementById('spClose');
+    if (open) open.addEventListener('click', function (e) { e.preventDefault(); sp.hidden = false; });
+    if (close) close.addEventListener('click', function () { sp.hidden = true; });
+    if (sp) sp.addEventListener('click', function (e) { if (e.target === sp) sp.hidden = true; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sp && !sp.hidden) sp.hidden = true; });
+  });
+})();
+</script>
+
 </body>
 </html>

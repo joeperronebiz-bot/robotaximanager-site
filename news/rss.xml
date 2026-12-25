@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Robotaxi Manager Verified Operator Dispatch</title>
+    <link>https://robotaximanager.com/news/</link>
+    <atom:link href="https://robotaximanager.com/news/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>Verified robotaxi, Cybercab, and autonomy news translated into what private owners and fleet operators have to manage.</description>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 25 Dec 2026 12:30:00 -0500</lastBuildDate>
+    <item>
+      <title>The first Cybercab delivered itself to a private customer. It stopped at the curb.</title>
+      <link>https://robotaximanager.com/news/first-cybercab-autonomous-delivery-austin-2026.html</link>
+      <guid isPermaLink="true">https://robotaximanager.com/news/first-cybercab-autonomous-delivery-austin-2026.html</guid>
+      <pubDate>Fri, 25 Dec 2026 12:30:00 -0500</pubDate>
+      <category>Breaking Milestones</category>
+      <description>On December 23, 2026, Tesla delivered its first Cybercab to an external private customer, Matt Holm in Austin, Texas. The car drove itself from Gigafactory Texas to the curb across from his home, and Holm used the touchscreen joystick to inch it toward his driveway. The operator angle: curb to driveway handoff, charging, and downtime.</description>
+    </item>
+    <item>
+      <title>Supplier Watch: who builds the robotaxi stack, and who owns the downtime</title>
+      <link>https://robotaximanager.com/news/supplier-watch-robotaxi-stack-2026.html</link>
+      <guid isPermaLink="true">https://robotaximanager.com/news/supplier-watch-robotaxi-stack-2026.html</guid>
+      <pubDate>Fri, 25 Dec 2026 12:30:00 -0500</pubDate>
+      <category>Supplier Deep Dives and Analysis</category>
+      <description>Verified 2026 moves by NVIDIA, Mobileye, Qualcomm, and Waymo and Uber, and why physical uptime still lands on the robotaxi owner.</description>
+    </item>
+  </channel>
+</rss>
