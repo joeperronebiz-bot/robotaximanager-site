@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%2302040b%22/%3E%3Cpath d=%22M6 24 L16 6 L26 24%22 fill=%22none%22 stroke=%22%233ff3ff%22 stroke-width=%222.5%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&family=Space+Grotesk:wght@300;400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/news/news.css">
 <link rel="canonical" href="https://robotaximanager.com/news/supplier-watch-robotaxi-stack-2026.html">
 <link rel="alternate" type="application/rss+xml" title="Robotaxi Manager Verified Operator Dispatch" href="https://robotaximanager.com/news/rss.xml">
@@ -37,8 +37,12 @@
   "publisher": { "@type": "Organization", "name": "Robotaxi Manager", "url": "https://robotaximanager.com/" }
 }
 </script>
+<link rel="stylesheet" href="/scissor-transition.css">
+<script>/* scissor transition: cover instantly on arrival so there is no flash */try{if(sessionStorage.getItem("rtm-scissor")==="1"&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("drone-pre","scissor-arrive");}}catch(e){}</script>
 </head>
 <body>
+<div id="scissor" aria-hidden="true"><div class="wing l"></div><div class="wing r"></div></div>
+
 <header class="top"><div class="wrap">
   <a class="brand" href="/">ROBOTAXI MANAGER <b>// DISPATCH</b></a>
   <nav class="topnav" aria-label="Site">
@@ -111,5 +115,6 @@
   <p>Dispatches summarize verified public reporting and link to the original sources. Tickers and analysis are informational only, not financial advice.</p>
 </div></footer>
 <script src="/news/dispatch.js" defer></script>
+<script src="/scissor-transition.js"></script>
 </body>
 </html>

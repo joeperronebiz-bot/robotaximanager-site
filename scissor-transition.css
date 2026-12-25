@@ -1,0 +1,27 @@
+/* Cybercab scissor-door page transition */
+#scissor{position:fixed;inset:0;z-index:9999;pointer-events:none;perspective:1400px;overflow:hidden;visibility:hidden}
+#scissor.on{visibility:visible}
+#scissor .wing{position:absolute;top:-2%;bottom:-2%;width:51%;background:
+  linear-gradient(115deg,rgba(255,255,255,.05) 0 1px,transparent 1px 7px),
+  linear-gradient(160deg,#0b0f17 0%,#05070c 45%,#0d1119 70%,#04060a 100%);
+  box-shadow:inset 0 0 80px rgba(0,0,0,.8);
+  will-change:transform}
+#scissor .wing.l{left:0;transform-origin:0% 0%;border-right:1px solid rgba(63,243,255,.75)}
+#scissor .wing.r{right:0;transform-origin:100% 0%;border-left:1px solid rgba(255,194,70,.7)}
+#scissor .wing::after{content:"";position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(180deg,rgba(63,243,255,.9),rgba(255,194,70,.7));opacity:.8}
+#scissor .wing.l::after{right:0}
+#scissor .wing.r::after{left:0}
+#scissor.closed .wing.l,#scissor.closing .wing.l{transform:none}
+#scissor.closed .wing.r,#scissor.closing .wing.r{transform:none}
+#scissor.closing .wing{transition:transform .18s cubic-bezier(.7,0,.3,1)}
+#scissor.pre .wing.l{transform:translateX(-101%)}
+#scissor.pre .wing.r{transform:translateX(101%)}
+#scissor.open .wing{transition:transform .55s cubic-bezier(.22,.8,.24,1)}
+#scissor.open .wing.l{transform:translateY(-108%) rotateZ(-14deg) rotateX(-28deg)}
+#scissor.open .wing.r{transform:translateY(-108%) rotateZ(14deg) rotateX(-28deg)}
+html.drone-pre body{opacity:0}
+html.drone-fly body{animation:droneFly .6s cubic-bezier(.2,.75,.25,1) both}
+@keyframes droneFly{0%{opacity:0;transform:perspective(1200px) scale(.92) translateY(26px)}60%{opacity:1}100%{opacity:1;transform:perspective(1200px) scale(1) translateY(0)}}
+@media (prefers-reduced-motion:reduce){#scissor{display:none!important}html.drone-pre body{opacity:1}html.drone-fly body{animation:none}}
+html.scissor-arrive #scissor{visibility:visible}
+html.scissor-arrive #scissor .wing{transform:none}
