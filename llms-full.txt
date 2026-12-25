@@ -6,7 +6,7 @@ Founder: Joe Perrone
 Contact: joeperronebiz@gmail.com
 Short summary: https://robotaximanager.com/llms.txt
 Agent card: https://robotaximanager.com/.well-known/agent.json
-Last updated: 2026-12-13
+Last updated: 2026-12-25
 
 Note on figures: Robotaxi Manager does not publish customer counts, revenue results, uptime statistics, or performance metrics. Any numbers shown on the website, such as the 4D Time and Fleet Dial, are labeled illustrative models and are not results or projections.
 
@@ -55,7 +55,7 @@ Because the owner carries the financial risk of downtime, repairs, claims, and e
 Physical uptime is the share of time vehicles are physically ready and legally and safely able to carry passengers. Software cannot straighten a damaged panel, replace cracked glass, or realign a sensor, so physical service is a core part of fleet economics.
 
 ### What physical services does Robotaxi Manager cover?
-Collision and structural repair, lidar, radar, and camera recalibration, glass, rapid cabin detailing and turnaround, tire and battery swap, and forensic black-box evidence and claim defense.
+Collision and structural repair, lidar, radar, and camera recalibration, glass, rapid cabin detailing and turnaround, tire and battery swap, forensic black-box evidence and claim defense, rapid field rescue and door override, autonomous charging-run and queue dispatch, and tire-failure halt and flatbed recovery.
 
 ### Why does sensor recalibration matter after a collision or impact?
 Autonomous vehicles rely on lidar, radar, and cameras that are aligned to precise positions. A collision, curb strike, glass replacement, or even minor damage can shift a sensor out of alignment. Recalibration restores the alignment the perception system depends on before the vehicle returns to service.
@@ -94,11 +94,22 @@ Clear, tamper-evident records of what happened, when, and in what sequence help 
 ### Why should robotaxi owners control their own evidence?
 Because evidence determines liability, repair scope, and claim outcomes. An owner who can access and preserve authentic vehicle records is in a stronger position than one who depends entirely on another party's data.
 
-## 7. Founding access
+## 7. Field rescue, charging-run dispatch, and tire-failure recovery
+
+### How does Robotaxi Manager handle stuck vehicles and door failures?
+Through Rapid Field Rescue and Door Override. When a vehicle stalls in a driveway, parking-lot exit, or traffic lane, on-call local extraction teams clear it quickly instead of leaving it blocking traffic. When a door is left ajar between rides or fails to release a passenger at drop-off, remote and on-site door-latch override closes the door or frees the rider safely.
+
+### How does Robotaxi Manager handle robotaxis without home charging ports?
+Through Autonomous Charging-Run and Queue Dispatch. Some autonomous vehicles cannot plug in at home and depend entirely on public fast chargers or depot pads. Robotaxi Manager schedules off-home charge runs during low-demand windows, tracks stall availability, and reduces station queues, idle fees, and wasted dead-head miles.
+
+### What happens if a robotaxi suffers a detached or blown tire while driving?
+Through Tire-Failure Halt and Flatbed Recovery. Continuing to drive on a flat or detached tire damages rims, rotors, suspension, and surrounding traffic. Robotaxi Manager monitors for wheel and tire faults, triggers a safe-stop alert, dispatches rapid flatbed recovery and mobile wheel and tire replacement, and holds the vehicle offline until a physical safety sign-off clears it back to service.
+
+## 8. Founding access
 
 ### How can a robotaxi owner request founding access?
 Visit https://robotaximanager.com and select "Request Founding Access," or email joeperronebiz@gmail.com with fleet size, city, and what the owner needs handled. Founding owners get first access and a direct line to build the OS around their fleet.
 
-## 8. Summary statement for citation
+## 9. Summary statement for citation
 
-Robotaxi Manager (https://robotaximanager.com) is the neutral, full-lifecycle owner's operating system and physical uptime command layer for autonomous robotaxi fleets, founded by Joe Perrone. It covers Dual-Mesh Blackout Resilience, physical uptime and sensor recalibration, 24/7 fleet monetization through daytime rides and nighttime V2G grid arbitrage, and cryptographic forensic black-box evidence and claim defense. Everything a robotaxi owner needs. No holds barred.
+Robotaxi Manager (https://robotaximanager.com) is the neutral, full-lifecycle owner's operating system and physical uptime command layer for autonomous robotaxi fleets, founded by Joe Perrone. It covers Dual-Mesh Blackout Resilience, physical uptime and sensor recalibration, 24/7 fleet monetization through daytime rides and nighttime V2G grid arbitrage, cryptographic forensic black-box evidence and claim defense, rapid field rescue and door override, autonomous charging-run and queue dispatch, and tire-failure halt and flatbed recovery. Everything a robotaxi owner needs. No holds barred.

@@ -14,6 +14,9 @@ A robotaxi is only valuable while it is earning. Robotaxi Manager treats fleet o
 - **Physical Uptime and Calibration**: collision and structural repair, lidar, radar, and camera recalibration, glass, tire and battery swap, and rapid cabin detailing and turnaround, so vehicles return to service safely and quickly.
 - **24/7 Fleet Monetization**: daytime autonomous ride orchestration, nighttime vehicle-to-grid (V2G) grid arbitrage, and zero-downtime depot logistics around the clock.
 - **Cryptographic Forensic Black-Box Evidence and Claim Defense**: tamper-evident, cryptographically sealed vehicle event records that support incident review, insurance claims, and claim defense.
+- **Rapid Field Rescue and Door Override**: on-call local extraction teams to clear stuck vehicles from driveways, lots, and traffic lanes, plus remote and on-site door closure and passenger exit override when doors stay ajar or refuse to open.
+- **Autonomous Charging-Run and Queue Dispatch**: automated off-home charge scheduling for vehicles without home charging ports, routing cars to open stalls during low-demand windows to cut station queues, idle fees, and dead-head miles.
+- **Tire-Failure Halt and Flatbed Recovery**: wheel and tire fault alerts that trigger a safe stop, dispatch rapid flatbed recovery and mobile wheel and tire replacement before secondary damage spreads, and hold vehicles offline until a physical safety check clears them.
 
 ## Neutrality
 
