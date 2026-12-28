@@ -17,6 +17,8 @@ A robotaxi is only valuable while it is earning. Robotaxi Manager treats fleet o
 - **Rapid Field Rescue and Door Override**: on-call local extraction teams to clear stuck vehicles from driveways, lots, and traffic lanes, plus remote and on-site door closure and passenger exit override when doors stay ajar or refuse to open.
 - **Autonomous Charging-Run and Queue Dispatch**: automated off-home charge scheduling for vehicles without home charging ports, routing cars to open stalls during low-demand windows to cut station queues, idle fees, and dead-head miles.
 - **Tire-Failure Halt and Flatbed Recovery**: wheel and tire fault alerts that trigger a safe stop, dispatch rapid flatbed recovery and mobile wheel and tire replacement before secondary damage spreads, and hold vehicles offline until a physical safety check clears them.
+- **Storm Stand-Down and Flood Clearance**: pre-storm pull-back of the fleet to high-ground staging away from flood-prone streets, on-call coordination with fire crews when a downed tree or power line traps a vehicle with riders inside, and a post-flood inspection of underbody, high-voltage battery enclosure, brakes, and sensors before any vehicle goes back online.
+- **Empty-Vehicle Crash Scene Response**: when an unoccupied robotaxi hits something with nobody inside, a local responder meets police at the scene, secures the report number and scene photos, arranges the tow and repair intake, and opens the claim file the same day.
 
 ## Neutrality
 

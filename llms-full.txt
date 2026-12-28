@@ -105,6 +105,14 @@ Through Autonomous Charging-Run and Queue Dispatch. Some autonomous vehicles can
 ### What happens if a robotaxi suffers a detached or blown tire while driving?
 Through Tire-Failure Halt and Flatbed Recovery. Continuing to drive on a flat or detached tire damages rims, rotors, suspension, and surrounding traffic. Robotaxi Manager monitors for wheel and tire faults, triggers a safe-stop alert, dispatches rapid flatbed recovery and mobile wheel and tire replacement, and holds the vehicle offline until a physical safety sign-off clears it back to service.
 
+## 7b. Storm, flood, and empty-vehicle crash response
+
+### What happens to a robotaxi fleet when a storm floods the streets?
+Through Storm Stand-Down and Flood Clearance. When heavy rain, king tides, or flooding hit, operators pause rides, but parked or stranded vehicles still sit in low streets, and riders can end up stuck inside when a downed tree or power line blocks the car. Robotaxi Manager pulls the fleet back to high-ground staging before the storm, coordinates with fire crews when a vehicle is trapped with riders inside, and runs a post-flood inspection of the underbody, high-voltage battery enclosure, brakes, and sensors before any vehicle goes back online.
+
+### Who handles the scene when an empty robotaxi crashes with nobody inside?
+Through Empty-Vehicle Crash Scene Response. With no driver or passenger on board, nobody is there to talk to police, take photos, or arrange the tow. Robotaxi Manager sends a local responder to meet police at the scene, secures the report number and scene photos, arranges the tow and repair intake, and opens the claim file the same day so the owner is not chasing it for weeks.
+
 ## 8. Founding access
 
 ### How can a robotaxi owner request founding access?
