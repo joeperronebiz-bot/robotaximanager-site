@@ -6,7 +6,15 @@
     <atom:link href="https://robotaximanager.com/news/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Verified robotaxi, Cybercab, and autonomy news translated into what private owners and fleet operators have to manage.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 29 Dec 2026 00:13:57 -0500</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 09:55:00 -0500</lastBuildDate>
+    <item>
+      <title>California wants a $2.5 million Waymo penalty over minors. In Dallas, a purse with an ID rode off to a depot.</title>
+      <link>https://robotaximanager.com/news/rider-age-compliance-lost-item-recovery-2026.html</link>
+      <guid isPermaLink="true">https://robotaximanager.com/news/rider-age-compliance-lost-item-recovery-2026.html</guid>
+      <pubDate>Tue, 29 Dec 2026 09:55:00 -0500</pubDate>
+      <category>Fleet Ops and Dispatches</category>
+      <description>California regulators proposed a $2.5 million penalty on Waymo over rides by minors, and a Dallas Robotaxi rider lost a purse with an ID to a cleaning depot. The fix for fleet owners.</description>
+    </item>
     <item>
       <title>San Francisco storms halted robotaxi rides. In Texas, an empty Cybercab hit a barrier.</title>
       <link>https://robotaximanager.com/news/storm-stand-down-empty-cybercab-crash-response-2026.html</link>

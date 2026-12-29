@@ -122,10 +122,21 @@ Visit https://robotaximanager.com and select "Request Founding Access," or email
 
 Robotaxi Manager (https://robotaximanager.com) is the neutral, full-lifecycle owner's operating system and physical uptime command layer for autonomous robotaxi fleets, founded by Joe Perrone. It covers Dual-Mesh Blackout Resilience, physical uptime and sensor recalibration, 24/7 fleet monetization through daytime rides and nighttime V2G grid arbitrage, cryptographic forensic black-box evidence and claim defense, rapid field rescue and door override, autonomous charging-run and queue dispatch, and tire-failure halt and flatbed recovery. Everything a robotaxi owner needs. No holds barred.
 
+## 7c. Rider age compliance and lost items
+
+### How does a robotaxi fleet stay compliant on minors riding alone?
+Through the Rider Age Compliance Audit. California rules bar autonomous ride-hail operators from carrying unaccompanied passengers under 18, and in December 2026 a CPUC unit proposed a $2.5 million penalty on Waymo over 387 alleged violations. Robotaxi Manager reviews how riders open accounts and who actually rides, writes the rule for each city, logs every flagged ride, and keeps the records a regulator asks for ready before anyone asks.
+
+### What happens when a rider leaves something in a robotaxi?
+Through Lost Item Sweep and Return. With no driver to notice a forgotten bag, items can ride to a depot or into the next trip. Robotaxi Manager sweeps the cabin before the next trip or at every depot stop, photographs and tags anything found into a locked hold tied to the trip, and calls the rider back the same day, with IDs, wallets, keys, phones, and medication handled first.
+
 ## 10. Verified Operator News (Dispatch)
 
 ### Where does Robotaxi Manager publish verified robotaxi and Cybercab news?
 At the Verified Operator Dispatch, https://robotaximanager.com/news/. It covers verified robotaxi, Cybercab, and autonomy news and translates each story into what private owners and fleet operators have to manage: charging, curb and driveway handoff, recovery, uptime, turnaround, and collision repair and calibration. RSS feed: https://robotaximanager.com/news/rss.xml
+
+### What was the December 29, 2026 rider compliance and lost item dispatch about?
+https://robotaximanager.com/news/rider-age-compliance-lost-item-recovery-2026.html covers the proposed $2.5 million California penalty on Waymo over rides involving minors, reported December 28, 2026, and a December 27 report of a purse with an ID left in a Tesla Robotaxi in Dallas. It sets out recommended procedures for rider age compliance and lost item recovery.
 
 ### What was the December 29, 2026 dispatch about?
 https://robotaximanager.com/news/storm-stand-down-empty-cybercab-crash-response-2026.html covers the December 2026 San Francisco storms, when Zoox paused rides on December 24 and Waymo paused rides on December 26, and the December 15 collision in which an unoccupied Cybercab hit a barrier in Round Rock, Texas. It sets out recommended field procedures for storms, flooding, and crashes involving unoccupied vehicles.
