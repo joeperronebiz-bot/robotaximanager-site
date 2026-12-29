@@ -6,7 +6,15 @@
     <atom:link href="https://robotaximanager.com/news/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Verified robotaxi, Cybercab, and autonomy news translated into what private owners and fleet operators have to manage.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 25 Dec 2026 12:30:00 -0500</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 00:13:57 -0500</lastBuildDate>
+    <item>
+      <title>San Francisco storms halted robotaxi rides. In Texas, an empty Cybercab hit a barrier.</title>
+      <link>https://robotaximanager.com/news/storm-stand-down-empty-cybercab-crash-response-2026.html</link>
+      <guid isPermaLink="true">https://robotaximanager.com/news/storm-stand-down-empty-cybercab-crash-response-2026.html</guid>
+      <pubDate>Tue, 29 Dec 2026 00:13:57 -0500</pubDate>
+      <category>Fleet Ops and Dispatches</category>
+      <description>Waymo and Zoox paused San Francisco rides for late December storms, and an unoccupied Cybercab hit a barrier in Round Rock, Texas. The field plan for fleet owners.</description>
+    </item>
     <item>
       <title>The first Cybercab delivered itself to a private customer. It stopped at the curb.</title>
       <link>https://robotaximanager.com/news/first-cybercab-autonomous-delivery-austin-2026.html</link>
