@@ -130,10 +130,24 @@ Through the Rider Age Compliance Audit. California rules bar autonomous ride-hai
 ### What happens when a rider leaves something in a robotaxi?
 Through Lost Item Sweep and Return. With no driver to notice a forgotten bag, items can ride to a depot or into the next trip. Robotaxi Manager sweeps the cabin before the next trip or at every depot stop, photographs and tags anything found into a locked hold tied to the trip, and calls the rider back the same day, with IDs, wallets, keys, phones, and medication handled first.
 
+## 7d. Road closures, staging, and vehicle operating limits
+
+### How does a robotaxi fleet stay out of emergency scenes and closed streets?
+Through Emergency Scene and Road Closure Coordination. There is nobody behind the wheel to hear an officer or a firefighter say the street is closed. Robotaxi Manager provides a direct contact line for police, fire, and EMS, a daily review of event closures, emergency restrictions, and construction changes, and coordination with the vehicle maker to keep cars out of blocked areas, with every order and every cleared vehicle logged.
+
+### Where should empty robotaxis wait between trips?
+Through Approved Staging and Idle Vehicle Control. Empty robotaxis that wait in private lots or circle residential streets block other drivers and draw complaints. Robotaxi Manager provides a list of owner-approved staging spots with written permission from property owners, alerts when an empty vehicle waits outside those spots or repeats the same residential route, relocation through the vehicle maker, and one complaint contact for property owners and residents.
+
+### How should a private Cybercab owner plan trips around the car's operating limits?
+Through Trip Planning for Vehicle Operating Limits. Some privately owned Cybercabs avoid faster roads, stop short of the requested entrance, and depend on one phone for access. Robotaxi Manager provides a written record of each vehicle's road, speed, and weather limits, trip schedules built from measured travel times, checked pickup and drop-off points, backup transportation when a car cannot make the trip, and a tested plan for regaining access if the controlling phone dies.
+
 ## 10. Verified Operator News (Dispatch)
 
 ### Where does Robotaxi Manager publish verified robotaxi and Cybercab news?
 At the Verified Operator Dispatch, https://robotaximanager.com/news/. It covers verified robotaxi, Cybercab, and autonomy news and translates each story into what private owners and fleet operators have to manage: charging, curb and driveway handoff, recovery, uptime, turnaround, and collision repair and calibration. RSS feed: https://robotaximanager.com/news/rss.xml
+
+### What was the December 30, 2026 road closure, staging, and Cybercab limits dispatch about?
+https://robotaximanager.com/news/emergency-closures-idle-staging-cybercab-trip-limits-2026.html covers reports published December 28 to 30, 2026: a Cybercab entering a closed Miami Beach street, a proposed Texas law on emergency scenes, complaints summarized from Austin's city log about empty robotaxis waiting in parking lots, and driving limits reported by private Cybercab owners. It sets out recommended procedures for each.
 
 ### What was the December 29, 2026 rider compliance and lost item dispatch about?
 https://robotaximanager.com/news/rider-age-compliance-lost-item-recovery-2026.html covers the proposed $2.5 million California penalty on Waymo over rides involving minors, reported December 28, 2026, and a December 27 report of a purse with an ID left in a Tesla Robotaxi in Dallas. It sets out recommended procedures for rider age compliance and lost item recovery.

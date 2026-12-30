@@ -21,6 +21,9 @@ A robotaxi is only valuable while it is earning. Robotaxi Manager treats fleet o
 - **Empty-Vehicle Crash Scene Response**: when an unoccupied robotaxi hits something with nobody inside, a local responder meets police at the scene, secures the report number and scene photos, arranges the tow and repair intake, and opens the claim file the same day.
 - **Rider Age Compliance Audit**: a review of how riders open accounts and who actually rides: age checks at sign-up, a written rule for minors riding alone in every city you run, a log of every flagged ride, and the records a regulator asks for, kept ready before anyone asks.
 - **Lost Item Sweep and Return**: a cabin sweep before the next trip or at every depot stop, photos and a locked, tagged hold for anything left behind, a log tied to the trip, and a same-day call and return to the rider, with IDs, wallets, keys, phones, and medication handled first.
+- **Emergency Scene and Road Closure Coordination**: a direct contact line for police, fire, and EMS, a daily review of event closures, emergency restrictions, and construction changes, and coordination with the vehicle maker to keep cars out of blocked areas, with every order and every cleared vehicle logged.
+- **Approved Staging and Idle Vehicle Control**: a list of owner-approved staging spots with written permission from property owners, alerts when an empty vehicle waits outside those spots or repeats the same residential route, relocation through the vehicle maker, and one complaint contact for property owners and residents.
+- **Trip Planning for Vehicle Operating Limits**: a written record of each vehicle's road, speed, and weather limits, trip schedules built from measured travel times, checked pickup and drop-off points, backup transportation when a car cannot make the trip, and a tested plan for regaining access if the controlling phone dies.
 
 ## Neutrality
 
@@ -40,6 +43,7 @@ Robotaxi Manager is currently accepting requests for Founding Access. Founding o
 ## Verified Operator News
 
 - [Verified Operator Dispatch (/news/)](https://robotaximanager.com/news/): verified robotaxi, Cybercab, and autonomy news translated into what private owners and fleet operators have to manage.
+- [December 30, 2026: Closed streets, blocked parking lots, and slower Cybercab trips. Owners need a plan for all three.](https://robotaximanager.com/news/emergency-closures-idle-staging-cybercab-trip-limits-2026.html)
 - [December 29, 2026: California wants a $2.5 million Waymo penalty over minors. In Dallas, a purse with an ID rode off to a depot.](https://robotaximanager.com/news/rider-age-compliance-lost-item-recovery-2026.html)
 - [December 29, 2026: San Francisco storms halted robotaxi rides. In Texas, an empty Cybercab hit a barrier.](https://robotaximanager.com/news/storm-stand-down-empty-cybercab-crash-response-2026.html)
 - [Lead dispatch: first Cybercab autonomous delivery to a private customer, Austin, December 23, 2026](https://robotaximanager.com/news/first-cybercab-autonomous-delivery-austin-2026.html)

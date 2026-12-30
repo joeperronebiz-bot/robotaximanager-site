@@ -41,3 +41,27 @@ Reviewed, not acted on (already covered, unverified, or outside the window):
 - Austin Waymo stopped blocks away because a seatbelt blocked the door latch (covered by door override): https://x.com/oopsWaymo/status/2137571613889741256
 - Miami-Dade: 20 to 30 Waymos queued on a residential street after an event pickup routing error (Dec 7 incident, recirculating Dec 28; outside window, candidate for an event overflow staging service if it repeats): https://x.com/pandateemo88/status/2137609528233332933
 - Tesla Robotaxi wash bay automation hiring in Austin (covered by rapid cabin detailing and turnaround): https://x.com/ThingXai/status/2137654835541397771
+
+## 2026-12-30
+Services added: Emergency Scene and Road Closure Coordination; Approved Staging and Idle Vehicle Control; Trip Planning for Vehicle Operating Limits
+Dispatch: https://robotaximanager.com/news/emergency-closures-idle-staging-cybercab-trip-limits-2026.html
+
+Incidents reviewed and addressed:
+- Miami Beach police told a driverless Cybercab to back up after it entered a closed Ocean Drive area (Dec 13 incident, reported Dec 28). Texas House Bill 487 would let emergency crews order driverless cars away from emergency scenes; the report cites a May 28 Dallas explosion (reported Dec 29). Service: Emergency Scene and Road Closure Coordination.
+  - https://theautowire.com/2026/12/28/miami-beach-police-cybercab-back-up-ocean-drive-florida-law/
+  - https://www.dallasnews.com/news/traffic/article/waymo-emergency-scene-bill-22582588.php
+- Austin December complaints summarized on Dec 30: empty robotaxis idling in private office and library lots and blocking cars; repeated passes on a residential street; construction zone complaints. Unverified complaints. Service: Approved Staging and Idle Vehicle Control (construction complaints also under Emergency Scene and Road Closure Coordination).
+  - https://x.com/RobotaxiRadar/status/2138278804825014389
+- Private Cybercab owners reported road, speed, and weather limits, longer trips, a wrong hotel drop-off, and no backup phone key (Dec 29 and 30). Service: Trip Planning for Vehicle Operating Limits.
+  - https://eletric-vehicles.com/tesla/tesla-cybercab-takes-18-minutes-for-7-minute-trip-first-owner-says/
+  - https://teslanorth.com/2026/12/29/mkbhd-cybercab-delivery-video-impractical/
+  - https://x.com/RobotaxiRadar/status/2137931068288176579
+  - https://x.com/teslaownersSV/status/2138099061811028144
+
+Reviewed, not acted on (already covered, old, or unverified):
+- Bay Area storm suspension by Waymo (Dec 28 and 29): covered by Storm Stand-Down and Flood Clearance.
+- December 29 report on NHTSA crash data through mid-November, and recirculated Round Rock Cybercab crash: covered by crash response and forensic evidence.
+- Cybercab home charging complaints: covered by Autonomous Charging-Run and Queue Dispatch.
+- Las Vegas Waymo reportedly circled a hotel and riders missed flights (single X post, no corroboration found): https://x.com/oopsWaymo/status/2137636366557089927
+- Recirculated story of a Waymo rider trapped during vandalism: older incident from before this window.
+- Man suspected of robbing a cell phone climbed onto a Waymo in downtown Los Angeles (Dec 28): minor, no damage reported.
