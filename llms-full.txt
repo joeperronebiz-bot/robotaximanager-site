@@ -141,10 +141,24 @@ Through Approved Staging and Idle Vehicle Control. Empty robotaxis that wait in 
 ### How should a private Cybercab owner plan trips around the car's operating limits?
 Through Trip Planning for Vehicle Operating Limits. Some privately owned Cybercabs avoid faster roads, stop short of the requested entrance, and depend on one phone for access. Robotaxi Manager provides a written record of each vehicle's road, speed, and weather limits, trip schedules built from measured travel times, checked pickup and drop-off points, backup transportation when a car cannot make the trip, and a tested plan for regaining access if the controlling phone dies.
 
+## 7e. Accessible rides, ownership contracts, and fleet permits
+
+### How can a blind rider or a rider in a wheelchair get help with a robotaxi trip?
+Through Accessible Ride Assistance. A rider who cannot see a map cannot correct a pickup point by moving a pin, and some riders need a vehicle they can enter without leaving their wheelchair. Robotaxi Manager provides phone booking and live voice support for riders who cannot use a map pin, spoken directions between the rider and the car, saved return pickup points, and a wheelchair-accessible ride booked with a partner provider when no robotaxi can carry the rider.
+
+### How does a private Cybercab owner keep track of contract limits on lending, selling, or financing the car?
+Through Cybercab Ownership Contract and Exit Planning. Initial private Cybercab purchases come with restrictions on who may use the car and whether it can be sold, transferred, or used as collateral, and Tesla can buy the car back. Robotaxi Manager provides a plain-language list of what each owner's signed agreement allows, a record of who may use the car, written manufacturer approvals for transfers and financing, and a condition and value file prepared before any sale or buyback, for review with the owner's attorney.
+
+### How does a robotaxi fleet keep its permits current and handle fines or impounds?
+Through Fleet Permit Tracking and Violation Response. Local rules can fine operators for an expired license, a missed inspection, an unreported accident, or parking in an unapproved place, and authorities may take the vehicle off the road. Robotaxi Manager provides one register of every vehicle's permits, licenses, and inspection dates, renewal alerts before anything expires, and a case file for each fine or impound with the deadline, evidence, and steps to get the vehicle released.
+
 ## 10. Verified Operator News (Dispatch)
 
 ### Where does Robotaxi Manager publish verified robotaxi and Cybercab news?
 At the Verified Operator Dispatch, https://robotaximanager.com/news/. It covers verified robotaxi, Cybercab, and autonomy news and translates each story into what private owners and fleet operators have to manage: charging, curb and driveway handoff, recovery, uptime, turnaround, and collision repair and calibration. RSS feed: https://robotaximanager.com/news/rss.xml
+
+### What was the December 31, 2026 accessible rides, Cybercab contracts, and Dubai permits dispatch about?
+https://robotaximanager.com/news/accessible-rides-cybercab-contracts-dubai-permits-2026.html covers reports published December 29 to 31, 2026: a blind Austin-area rider who needed help changing a Tesla Robotaxi pickup point, calls for wheelchair-accessible robotaxis in New York City, restrictions in initial private Cybercab purchase agreements, and Dubai fines and impound powers for driverless vehicles. It sets out recommended procedures for each.
 
 ### What was the December 30, 2026 road closure, staging, and Cybercab limits dispatch about?
 https://robotaximanager.com/news/emergency-closures-idle-staging-cybercab-trip-limits-2026.html covers reports published December 28 to 30, 2026: a Cybercab entering a closed Miami Beach street, a proposed Texas law on emergency scenes, complaints summarized from Austin's city log about empty robotaxis waiting in parking lots, and driving limits reported by private Cybercab owners. It sets out recommended procedures for each.

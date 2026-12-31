@@ -65,3 +65,29 @@ Reviewed, not acted on (already covered, old, or unverified):
 - Las Vegas Waymo reportedly circled a hotel and riders missed flights (single X post, no corroboration found): https://x.com/oopsWaymo/status/2137636366557089927
 - Recirculated story of a Waymo rider trapped during vandalism: older incident from before this window.
 - Man suspected of robbing a cell phone climbed onto a Waymo in downtown Los Angeles (Dec 28): minor, no damage reported.
+
+## 2026-12-31
+Services added: Accessible Ride Assistance; Cybercab Ownership Contract and Exit Planning; Fleet Permit Tracking and Violation Response
+Dispatch: https://robotaximanager.com/news/accessible-rides-cybercab-contracts-dubai-permits-2026.html
+
+Incidents reviewed and addressed:
+- Blind Austin-area rider Justin Mann: Tesla Robotaxi first stopped away from a Cedar Park restaurant, and he needed another person to move the return pickup pin (reported Dec 30). Disability advocates also called for wheelchair-accessible robotaxis in New York City (Dec 30). Service: Accessible Ride Assistance.
+  - https://cybercabtrackr.com/news/blind-austin-rider-robotaxi-drop-off-closer-door/
+  - https://x.com/KVUE/status/2138407296623362144
+  - https://www.indybay.org/newsitems/2026/12/30/18891241.php
+- Initial private Cybercab contracts restrict lending, resale, transfers, and financing, and allow Tesla to disable or buy back the car (agreements dated Nov 12; further reports Dec 30). Service: Cybercab Ownership Contract and Exit Planning.
+  - https://www.caranddriver.com/news/a74818170/tesla-cybercab-resale-penalty/
+  - https://evxl.co/2026/12/30/tesla-cybercab-contract-disable-resale-buyback-no-price/
+- Dubai rules for self-driving vehicles set fines for operators, agents, and passengers, plus suspension and impound powers (effective Dec 22; reported Dec 29 to 31). Service: Fleet Permit Tracking and Violation Response.
+  - https://www.thenationalnews.com/news/uae/2026/12/31/dubai-sets-new-fines-and-fees-for-drivers-and-operators-of-self-driving-vehicles/
+  - https://www.emirates247.com/uae/dubai-sets-fines-for-self-driving-vehicles-passengers-face-up-to-dh5000-operators-up-to-dh20000/9373
+
+Reviewed, not acted on (already covered, old, or not a distinct incident):
+- Waymo paused Los Angeles and Bay Area rides for storms: covered by Storm Stand-Down and Flood Clearance.
+- Tampa Waymo crash updates and Austin NHTSA crash data: covered by crash response and forensic evidence.
+- San Diego rider reported Waymo Ojai trips with hesitation, a parking lot rescue call, and poor drop-offs (single unverified X account): covered by Rapid Field Rescue and Trip Planning for Vehicle Operating Limits. https://x.com/firstadopter/status/2138351990610837843
+- Tesla plans to allow pets in Cybercabs, no start date: no new incident; covered by rapid cabin detailing and turnaround. Watch for a first reported problem after the policy starts.
+- Republished Miami Cybercab rain story and Dallas Galleria parking garage blockage: covered by storm and stuck vehicle services.
+- NHTSA expanded Tesla door handle investigation (Dec 29): not specific to robotaxis; covered by door override.
+- Jacksonville paused its NAVI autonomous shuttle for budget and software expiration reasons decided earlier; Clark County approved a Las Vegas robotaxi depot.
+- US signed a ban on Chinese cars with a delay for some commercial fleets: future fleet purchasing issue, watch for effects on parts and availability.
