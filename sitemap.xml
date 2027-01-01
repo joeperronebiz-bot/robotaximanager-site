@@ -2,11 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://robotaximanager.com/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://robotaximanager.com/news/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://robotaximanager.com/news/new-years-eve-robotaxi-stoppages-event-pickup-control-2027.html</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://robotaximanager.com/news/accessible-rides-cybercab-contracts-dubai-permits-2026.html</loc>
@@ -34,14 +38,14 @@
   </url>
   <url>
     <loc>https://robotaximanager.com/news/rss.xml</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://robotaximanager.com/llms.txt</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://robotaximanager.com/llms-full.txt</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 </urlset>

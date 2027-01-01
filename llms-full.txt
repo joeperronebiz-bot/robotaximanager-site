@@ -152,10 +152,18 @@ Through Cybercab Ownership Contract and Exit Planning. Initial private Cybercab 
 ### How does a robotaxi fleet keep its permits current and handle fines or impounds?
 Through Fleet Permit Tracking and Violation Response. Local rules can fine operators for an expired license, a missed inspection, an unreported accident, or parking in an unapproved place, and authorities may take the vehicle off the road. Robotaxi Manager provides one register of every vehicle's permits, licenses, and inspection dates, renewal alerts before anything expires, and a case file for each fine or impound with the deadline, evidence, and steps to get the vehicle released.
 
+## 7f. Event pickup flow control
+
+### How can a robotaxi fleet keep cars from piling up at concerts and holiday pickups?
+Through Event Pickup Flow Control. When several cars stop at a busy pickup zone, more incoming cars can block the street and leave riders waiting. Robotaxi Manager works with venues and vehicle makers and provides pickup limits agreed with venues for concerts, holidays, and other busy nights, approved overflow waiting areas, a pause on new dispatches to a pickup zone when cars there stop moving, updates to waiting riders with an alternate pickup point or a backup ride, and a supervised restart once the zone is clear.
+
 ## 10. Verified Operator News (Dispatch)
 
 ### Where does Robotaxi Manager publish verified robotaxi and Cybercab news?
 At the Verified Operator Dispatch, https://robotaximanager.com/news/. It covers verified robotaxi, Cybercab, and autonomy news and translates each story into what private owners and fleet operators have to manage: charging, curb and driveway handoff, recovery, uptime, turnaround, and collision repair and calibration. RSS feed: https://robotaximanager.com/news/rss.xml
+
+### What was the January 1, 2027 New Year's Eve Robotaxi stoppages dispatch about?
+https://robotaximanager.com/news/new-years-eve-robotaxi-stoppages-event-pickup-control-2027.html covers reports from December 31, 2026 and January 1, 2027 that Tesla Robotaxis stopped and blocked streets in Miami, Austin, and Fort Worth on New Year's Eve. The cause had not been confirmed. The dispatch sets out recommended procedures for event pickups, pausing dispatches to blocked zones, helping waiting riders, and restarting service.
 
 ### What was the December 31, 2026 accessible rides, Cybercab contracts, and Dubai permits dispatch about?
 https://robotaximanager.com/news/accessible-rides-cybercab-contracts-dubai-permits-2026.html covers reports published December 29 to 31, 2026: a blind Austin-area rider who needed help changing a Tesla Robotaxi pickup point, calls for wheelchair-accessible robotaxis in New York City, restrictions in initial private Cybercab purchase agreements, and Dubai fines and impound powers for driverless vehicles. It sets out recommended procedures for each.

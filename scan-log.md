@@ -91,3 +91,23 @@ Reviewed, not acted on (already covered, old, or not a distinct incident):
 - NHTSA expanded Tesla door handle investigation (Dec 29): not specific to robotaxis; covered by door override.
 - Jacksonville paused its NAVI autonomous shuttle for budget and software expiration reasons decided earlier; Clark County approved a Las Vegas robotaxi depot.
 - US signed a ban on Chinese cars with a delay for some commercial fleets: future fleet purchasing issue, watch for effects on parts and availability.
+
+## 2027-01-01
+Services added: Event Pickup Flow Control
+Dispatch: https://robotaximanager.com/news/new-years-eve-robotaxi-stoppages-event-pickup-control-2027.html
+
+Incidents reviewed and addressed:
+- New Year's Eve (Dec 31): riders and bystanders reported Tesla Robotaxis stopped in Miami, Austin, and Fort Worth. Outside Ariat Arena in Fort Worth, more cars arrived after six had blocked both lanes. Cause unknown. Service: Event Pickup Flow Control.
+  - https://eletric-vehicles.com/tesla/tesla-cybercabs-robotaxis-block-streets-in-three-cities-on-new-years-eve/
+  - https://cybercabtrackr.com/news/riders-report-stopped-cybercabs-austin-miami-new-years-eve/
+  - https://x.com/scotsrule08/status/2138846019509195190
+  - https://x.com/puffsaddy26/status/2138821265595203961
+  - https://x.com/electricfuture5/status/2138828174968684985
+
+Reviewed, not acted on (already covered, hypothetical, or not a distinct incident):
+- Tampa Waymo stuck during a U-turn on Water Street (Dec 31): covered by Rapid Field Rescue and Door Override and Emergency Scene and Road Closure Coordination. https://x.com/WFLA/status/2138709396322722196
+- Zoox and RedCoach bus incident in downtown Austin (Dec 31), and apparent damaged Cybercab in Sparks, Nevada (Dec 31): covered by crash response, repair, and forensic evidence.
+- Waymo paused San Diego service; Los Angeles and Bay Area storm pauses continued into New Year's Eve: covered by Storm Stand-Down and Flood Clearance.
+- Marques Brownlee trailered his private Cybercab toward New Jersey (Dec 31), where Tesla has no Robotaxi service. Voluntary move, with the report largely speculating about charging: covered in part by Trip Planning for Vehicle Operating Limits and Autonomous Charging-Run and Queue Dispatch. https://teslanorth.com/2026/12/31/mkbhd-cybercab-home-new-jersey/
+- Dallas reporter boarded a Cybercab with his 8-year-old son, who was then told to get out (Jan 1): covered by Rider Age Compliance Audit.
+- Miami Cybercab wrong drop-off (Dec 31): covered by Trip Planning for Vehicle Operating Limits.

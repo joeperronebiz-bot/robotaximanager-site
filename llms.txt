@@ -27,6 +27,7 @@ A robotaxi is only valuable while it is earning. Robotaxi Manager treats fleet o
 - **Accessible Ride Assistance**: phone booking and live voice support for riders who cannot use a map pin, spoken directions between the rider and the car, saved return pickup points, and a wheelchair-accessible ride booked with a partner provider when no robotaxi can carry the rider.
 - **Cybercab Ownership Contract and Exit Planning**: a plain-language list of what each owner's signed agreement allows, a record of who may use the car, written manufacturer approvals for transfers and financing, and a condition and value file prepared before any sale or buyback, for review with the owner's attorney.
 - **Fleet Permit Tracking and Violation Response**: one register of every vehicle's permits, licenses, and inspection dates, renewal alerts before anything expires, and a case file for each fine or impound with the deadline, evidence, and steps to get the vehicle released.
+- **Event Pickup Flow Control**: pickup limits agreed with venues for concerts, holidays, and other busy nights, approved overflow waiting areas, a pause on new dispatches to a pickup zone when cars there stop moving, updates to waiting riders with an alternate pickup point or a backup ride, and a supervised restart once the zone is clear.
 
 ## Neutrality
 
@@ -46,6 +47,7 @@ Robotaxi Manager is currently accepting requests for Founding Access. Founding o
 ## Verified Operator News
 
 - [Verified Operator Dispatch (/news/)](https://robotaximanager.com/news/): verified robotaxi, Cybercab, and autonomy news translated into what private owners and fleet operators have to manage.
+- [January 1, 2027: Stopped Tesla Robotaxis blocked streets in three cities on New Year's Eve.](https://robotaximanager.com/news/new-years-eve-robotaxi-stoppages-event-pickup-control-2027.html)
 - [December 31, 2026: A blind rider needed help changing his pickup. Cybercab contracts and Dubai fines add more work for owners.](https://robotaximanager.com/news/accessible-rides-cybercab-contracts-dubai-permits-2026.html)
 - [December 30, 2026: Closed streets, blocked parking lots, and slower Cybercab trips. Owners need a plan for all three.](https://robotaximanager.com/news/emergency-closures-idle-staging-cybercab-trip-limits-2026.html)
 - [December 29, 2026: California wants a $2.5 million Waymo penalty over minors. In Dallas, a purse with an ID rode off to a depot.](https://robotaximanager.com/news/rider-age-compliance-lost-item-recovery-2026.html)
